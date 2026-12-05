@@ -1,0 +1,9 @@
+# Excel / LibreOffice lock files
+~$*
+.~lock.*#
+
+# Secrets — never commit
+.env
+*.key
+*.pem
+secrets/
