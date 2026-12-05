@@ -44,7 +44,10 @@ fi
 echo
 
 echo "-- RAM"
-line "Installed:" "$(free -g --si | awk '/^Mem:/ {print $2 " GB"}')"
+# Add up the sticks (free/meminfo under-reports because of reserved memory)
+installed=$(dmidecode -t memory | awk '/^[[:space:]]+Size: [0-9]/ {
+  if ($3 == "MB") t += $2 / 1024; else if ($3 == "GB") t += $2 } END { print t + 0 }')
+line "Installed:" "$installed GB"
 total_slots=$(dmidecode -t memory | grep -cE '^[[:space:]]+Size:')
 used_slots=$(dmidecode -t memory | grep -E '^[[:space:]]+Size:' | grep -vc 'No Module')
 line "Slots (used / total):" "$used_slots / $total_slots"
@@ -64,17 +67,25 @@ echo "-- Network ports"
 for dev in /sys/class/net/*; do
   name=$(basename "$dev")
   [ -e "$dev/device" ] || continue          # skip lo, bridges, VPNs
+  if [ -d "$dev/wireless" ] || [ -d "$dev/phy80211" ]; then
+    bus=$(basename "$(readlink -f "$dev/device/subsystem")")
+    line "    $name:" "Wi-Fi (${bus:-?})"
+    continue
+  fi
   speed=$(cat "$dev/speed" 2>/dev/null)
-  wol=""
+  [ "$speed" = "-1" ] && speed="no cable"
   if command -v ethtool >/dev/null; then
     wol=$(ethtool "$name" 2>/dev/null | sed -n 's/^[[:space:]]*Wake-on: //p')
+    wol=${wol:-not supported}
+  else
+    wol="? (sudo apt install ethtool)"
   fi
-  line "    $name:" "speed ${speed:-?} Mb/s, Wake-on: ${wol:-? (install ethtool)}  (g = WoL on, d = off)"
+  line "    $name:" "speed ${speed:-?} Mb/s, Wake-on: $wol  (g = WoL on, d = off)"
 done
 lspci | grep -i ethernet | sed 's/^[^ ]* /    /'
 echo
 
-echo "-- Free PCIe slots (Free = 'Available')"
+echo "-- Expansion slots (Free = 'Available'; BIOS data can be wrong, so check inside the case)"
 dmidecode -t slot | grep -E 'Designation|Current Usage' | paste - - \
   | sed 's/[[:space:]]*Designation: /    /; s/[[:space:]]*Current Usage: / — /'
 echo
