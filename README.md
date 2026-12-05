@@ -5,7 +5,7 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 - **Plan:** a 15-Lenovo rebuild with an OPNsense firewall, a 5-node Proxmox cluster, Proxmox Backup Server, and an AI box (Cortana) that helps run the lab.
 - **Tracker:** [`Homelab_Master_Tracker_v5.xlsx`](Homelab_Master_Tracker_v5.xlsx) — action plan, machines, services, drives, shopping, open questions.
 - **Services:** [`services.md`](services.md) — every app in plain English: what it does, why it's here, and where it runs.
-- **Network:** [`network.md`](network.md) — the 16-port switch map and setup steps.
+- **Network:** [`network.md`](network.md) — the switch port map (Netgear GS516TP) and setup steps.
 - **Journals:** one page per machine in [`machines/`](machines/).
 - **Playbooks:** step-by-step build guides in [`playbooks/`](playbooks/) — start with [nas-01 TrueNAS](playbooks/nas-01-truenas.md).
 

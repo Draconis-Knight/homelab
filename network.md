@@ -2,7 +2,7 @@
 
 How the lab is wired. VLAN numbers and what each is for are in the [README](README.md#network-vlans); every switch and router you own is on the tracker's Network Gear tab.
 
-## Switch port map — SW-3 Netgear 16-port PoE (main switch)
+## Switch port map — SW-3 Netgear GS516TP (main switch)
 
 - **Access** port: carries one VLAN. The device plugged in doesn't need to know VLANs exist.
 - **Trunk** port: carries one untagged VLAN plus several tagged ones. The device (firewall, Proxmox, Wi-Fi access point) sorts the tags.
@@ -17,17 +17,17 @@ How the lab is wired. VLAN numbers and what each is for are in the [README](READ
 | 5 | [pve-04](machines/pve-04.md) | Trunk | 10 | 20, 30 | No | mailcow goes on Public (30). |
 | 6 | [pve-05](machines/pve-05.md) | Trunk | 10 | 20, 30 | No |  |
 | 7 | [pbs-01](machines/pbs-01.md) | Access | 20 | — | No |  |
-| 8 | [nas-01](machines/nas-01.md) | Access | 20 | — | No | Use a 2.5 GbE port if the 2900 ever gets a 2.5 GbE card. |
+| 8 | Wi-Fi access point | Trunk | 10 | 40, 50, 60 | Yes | One Wi-Fi name per VLAN: Home, IoT, Guest. Port 8 has PoE (ports 1–8 do), 802.3af = 15.4 W max: check the AP's power draw. |
 | 9 | [media-01](machines/media-01.md) | Access | 20 | — | No |  |
-| 10 | [cortana](machines/cortana.md) | Access | 10 | — | No | Management, so she can reach every host's API. 2.5 GbE later if the board gets a card. |
+| 10 | [cortana](machines/cortana.md) | Access | 10 | — | No | Management, so she can reach every host's API. |
 | 11 | SW-4 Linksys → [game-01](machines/game-01.md) + [web-01](machines/web-01.md) | Access | 30 | — | No | Both Public boxes share one port through the unmanaged Linksys. |
 | 12 | [ha-01](machines/ha-01.md) | Access | 50 | — | No | Home Assistant lives with the IoT devices it controls. |
-| 13 | Wi-Fi access point | Trunk | 10 | 40, 50, 60 | Yes | One Wi-Fi name per VLAN: Home, IoT, Guest. Must be a PoE port (check which ports have PoE). |
+| 13 | [nas-01](machines/nas-01.md) | Access | 20 | — | No |  |
 | 14 | SW-1 D-Link → Lab bench | Access | 70 | — | No | lab-01, lab-02, kali-01 and spares. Isolated: can't reach Management or Home. |
 | 15 | SW-2 D-Link → Home (your PCs) | Access | 40 | — | No | Gaming PC, laptop dock, printer. |
 | 16 | [n8n-01](machines/n8n-01.md) for now → later spare / setup port | Access | 20 | — | No | n8n-01 on Servers until n8n moves to pve-05; then set the port to 10 and use it to plug in a laptop to manage the switch. |
 
-**Not on the map:** fw-02 (cold spare, unplugged until needed). mon-01 and kali-01 retire once Uptime Kuma moves to pve-05 and lab-01 is ready; until then, mon-01 can plug into the Lab bench switch (port 14). The 2.5 GbE ports matter for nas-01 and cortana later; the Lenovos are 1 GbE.
+**Not on the map:** fw-02 (cold spare, unplugged until needed). mon-01 and kali-01 retire once Uptime Kuma moves to pve-05 and lab-01 is ready; until then, mon-01 can plug into the Lab bench switch (port 14). All 16 ports are 1 GbE; only ports 1–8 have PoE (802.3af, ~76 W shared).
 
 ## Setting it up (Phase 1)
 
