@@ -1,37 +1,41 @@
-# mon-01 — Gateway DX4831
+# mon-01 — Lenovo (pick from the 15) — any i5
 
-**Role:** Uptime Kuma until it moves to mgmt-01 → lab pool  
-**Status:** Running  
+**Role:** Monitoring: Uptime Kuma, Prometheus + Grafana, Beszel, Homepage  
+**Status:** Incoming  
 **Build phase:** Phase 3
 
 ## What this machine does
 
-Today's monitoring box: Uptime Kuma, Prometheus and Grafana watch the lab. Once monitoring moves to mgmt-01, it joins the lab pool.
+The monitoring box: Uptime Kuma alerts you when something goes down, Prometheus and Grafana graph every machine over time, Beszel shows live resource use, and Homepage is the start page with every service on it.
 
 ## Hardware
 
 | Item | Value |
 | --- | --- |
-| Model / serial | Gateway DX4831 |
+| Model / serial | Lenovo (pick from the 15) — any i5 |
 | CPU | TBD |
-| RAM | TBD |
-| Storage | TBD |
-| Network | TBD |
-| OS | Windows |
-| VLAN | — |
+| RAM | 8–16 GB |
+| Storage | SSD |
+| Network | Onboard |
+| OS | Ubuntu Server 24.04 |
+| VLAN | 10 Management |
 | IP address | TBD |
+
+> Takes over from the Gateway DX4831 (old-gateway).
 
 ## What runs here
 
 | Service | Job | Runs as | Status | Notes |
 | --- | --- | --- | --- | --- |
-| Uptime Kuma | Up/down alerts | — | Moving to mgmt-01 | Back up its data folder, restore on mgmt-01. |
-| Prometheus + Grafana | Metrics + dashboards | — | Moving to — | Rebuild plan uses Beszel instead — keep or retire? |
+| Uptime Kuma | Up/down alerts | Native (Node.js) | To migrate | Back up its data folder, restore on mon-01. |
+| Beszel | Resource graphs | Native (binary) | Planned | Small agent on every box. |
+| Homepage | Start page | Native (Node.js) | Planned |  |
+| Prometheus + Grafana | Metrics + dashboards | Native (apt) | To migrate | Rebuilt natively on mon-01; re-import your dashboards (e.g. 18667). |
 
 ## Build log
 
 Newest entries at the bottom. Copy the entry template from the README.
 
-### 2026-05-06
+### 2026-12-04
 
-- Uptime Kuma (Node.js + Task Scheduler), Prometheus and Grafana set up on Windows. Grafana dashboard 18667 imported.
+- Friend is shipping the 15 Lenovos the week of 2026-12-07. Assign this role to a specific PC once they're labelled.

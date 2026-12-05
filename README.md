@@ -2,7 +2,7 @@
 
 The build journal for my homelab: every machine, what I put on it, and what I learned along the way.
 
-- **Plan:** 15 Lenovos, each with one job and its software installed directly (no Proxmox, no Docker): an OPNsense firewall, DNS, a web front door, a password vault, a management box, web, cloud, mail and backup servers — plus an AI box (Cortana) that helps run the lab.
+- **Plan:** 15 Lenovos, each with one job and its software installed directly (no Proxmox, no Docker): an OPNsense firewall that also does the security (AdGuard, Caddy, CrowdSec), a security overflow box, monitoring, two web boxes, a personal cloud on top of TrueNAS, mail and backups — plus an AI box (Cortana) that helps run the lab.
 - **Tracker:** [`Homelab_Master_Tracker_v5.xlsx`](Homelab_Master_Tracker_v5.xlsx) — action plan, machines, services, drives, shopping, open questions.
 - **Services:** [`services.md`](services.md) — every app in plain English: what it does, why it's here, and where it runs.
 - **Network:** [`network.md`](network.md) — the switch port map (Netgear GS516TP) and setup steps.
@@ -15,21 +15,21 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 
 | Host | Machine | Role | Status | VLAN |
 | --- | --- | --- | --- | --- |
-| [fw-01](machines/fw-01.md) | Lenovo M710e SFF + 2-port Intel NIC | Firewall — OPNsense alone on bare metal | Incoming | Edge |
-| [fw-02](machines/fw-02.md) | Lenovo M710e SFF (same build) | Cold-spare firewall with fw-01's config | Incoming | Edge |
-| [dns-01](machines/dns-01.md) | Lenovo (pick from the 15) — any (a Tiny is fine) | DNS: AdGuard Home #1 — ad + tracker blocking for every VLAN | Incoming | 20 Servers |
-| [proxy-01](machines/proxy-01.md) | Lenovo (pick from the 15) — any i5 | Front door for web apps: Caddy (HTTPS) + Authelia (2FA login) + CrowdSec | Incoming | 30 Public |
-| [vault-01](machines/vault-01.md) | Lenovo (pick from the 15) | Vaultwarden password manager — nothing else on it | Incoming | 20 Servers |
-| [mgmt-01](machines/mgmt-01.md) | Lenovo (pick from the 15) — fast i5/i7 | Management: Ansible + Semaphore, Uptime Kuma, Beszel, Homepage, RustDesk server, Forgejo, AdGuard #2 | Incoming | 10 Management |
-| [web-01](machines/web-01.md) | Lenovo (pick from the 15) — any i5 | Website (XAMPP) + Discord bot (scheduled task) | Incoming | 30 Public |
-| [web-02](machines/web-02.md) | Lenovo (pick from the 15) — any i5 | Ghost blog + wiki + forum | Incoming | 30 Public |
-| [cloud-01](machines/cloud-01.md) | Lenovo (pick from the 15) — fastest i5/i7 + biggest SSD | Nextcloud + Memories: files, calendar, contacts and phone photo backup | Incoming | 20 Servers |
+| [fw-01](machines/fw-01.md) | Lenovo M710e SFF + 2-port Intel NIC | Firewall + security: OPNsense with AdGuard, Caddy (reverse proxy), CrowdSec and WireGuard plugins | Incoming | Edge |
+| [fw-02](machines/fw-02.md) | Lenovo M710e SFF (same build) | Cold-spare firewall with fw-01's config + plugins | Incoming | Edge |
+| [sec-01](machines/sec-01.md) | Lenovo (pick from the 15) — any i5 | Security overflow: what can't run on the firewall — Vaultwarden, Authelia, RustDesk server | Incoming | 20 Servers |
+| [mon-01](machines/mon-01.md) | Lenovo (pick from the 15) — any i5 | Monitoring: Uptime Kuma, Prometheus + Grafana, Beszel, Homepage | Incoming | 10 Management |
+| [web-01](machines/web-01.md) | Lenovo (pick from the 15) — any i5 | Public sites: website (XAMPP) + Discord bot, wiki, forum, via Cloudflare | Incoming | 30 Public |
+| [web-02](machines/web-02.md) | Lenovo (pick from the 15) — any i5 | Timecard + recipe sites (XAMPP) | Incoming | 30 Public |
+| [cloud-01](machines/cloud-01.md) | Lenovo (pick from the 15) — fastest i5/i7 | Personal cloud: Nextcloud, Syncthing, Gitea (Immich later) — files stored on TrueNAS | Incoming | 20 Servers |
 | [mail-01](machines/mail-01.md) | Lenovo (pick from the 15) — fast i5/i7 | Email: iRedMail (mail server, webmail, spam + virus filter) | Incoming | 30 Public |
 | [bak-01](machines/bak-01.md) | Lenovo M710e SFF + big 3.5 in. drive | Backup server: BorgBackup for every Linux box + Windows image backups | Incoming | 20 Servers |
 | [ha-01](machines/ha-01.md) | Lenovo M700 Tiny | Home Assistant OS, bare metal | Incoming | 50 IoT |
 | [lab-01](machines/lab-01.md) | Lenovo (pick from the 15) | Test bed for playbooks + upgrades | Incoming | 70 Lab |
 | [lab-02](machines/lab-02.md) | Lenovo (pick from the 15) | Test bed for playbooks + upgrades | Incoming | 70 Lab |
 | [spare-01](machines/spare-01.md) | Lenovo (pick from the 15) — weakest | Spare: replaces a dead box fast, or donates parts | Incoming | — |
+| [spare-02](machines/spare-02.md) | Lenovo (pick from the 15) | Free: your next project | Incoming | — |
+| [spare-03](machines/spare-03.md) | Lenovo (pick from the 15) | Free: your next project | Incoming | — |
 
 ### Existing servers
 
@@ -38,7 +38,7 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 | [game-01](machines/game-01.md) | Intel SR2612URR #1 | Game server — stays where it is | Running | 30 Public |
 | [media-01](machines/media-01.md) | Intel SR2612URR #2 | Jellyfin — stays where it is | Running | 20 Servers |
 | [nas-01](machines/nas-01.md) | Dell PowerEdge 2900 | TrueNAS — 2nd copy of backups, later shared storage | Installed - needs config | 20 Servers |
-| [n8n-01](machines/n8n-01.md) | Lenovo ThinkCentre M720s | n8n — automation; its permanent home | Running | 10 Management |
+| [n8n-01](machines/n8n-01.md) | Lenovo ThinkCentre M720s | Automation: n8n + Ansible/Semaphore (Cortana's hands); n8n's permanent home | Running | 10 Management |
 | [kali-01](machines/kali-01.md) | HP Compaq 500 Pro SFF | Kali Linux — stays the Kali box, on the isolated Lab VLAN | Running | 70 Lab |
 
 ### AI box
@@ -51,7 +51,7 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 
 | Host | Machine | Role | Status | VLAN |
 | --- | --- | --- | --- | --- |
-| [mon-01](machines/mon-01.md) | Gateway DX4831 | Uptime Kuma until it moves to mgmt-01 → lab pool | Running | — |
+| [old-gateway](machines/old-gateway.md) | Gateway DX4831 | Monitoring today → lab pool once mon-01 takes over | Running | — |
 | [old-athlon](machines/old-athlon.md) | MSI desktop — Athlon X4 | Lab pool | Available | — |
 | [old-elitebook](machines/old-elitebook.md) | HP EliteBook 2760p | Lab pool | Available | — |
 | [machine-22](machines/machine-22.md) | Machine 22 | To be decided once ready | Building | — |
@@ -62,9 +62,9 @@ Which device plugs into which switch port, and how to set up the switch: [networ
 
 | VLAN | Name | What lives there |
 | --- | --- | --- |
-| 10 | Management | Admin access, mgmt-01, AI box (cortana), n8n-01 |
-| 20 | Servers | DNS, password vault, cloud, backups, TrueNAS, Jellyfin |
-| 30 | Public | Web front door (proxy-01), website, blog, wiki, forum, mail, game server |
+| 10 | Management | Admin access, monitoring (mon-01), automation (n8n-01), AI box (cortana) |
+| 20 | Servers | Security overflow (sec-01), personal cloud (cloud-01), backups, TrueNAS, Jellyfin |
+| 30 | Public | Websites (web-01, web-02), mail, game server |
 | 40 | Home | Personal PCs and phones |
 | 50 | IoT | Smart-home devices, Home Assistant |
 | 60 | Guest | Guest Wi-Fi |

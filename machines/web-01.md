@@ -1,12 +1,12 @@
 # web-01 — Lenovo (pick from the 15) — any i5
 
-**Role:** Website (XAMPP) + Discord bot (scheduled task)  
+**Role:** Public sites: website (XAMPP) + Discord bot, wiki, forum, via Cloudflare  
 **Status:** Incoming  
 **Build phase:** Phase 5
 
 ## What this machine does
 
-Runs your website and Discord bot. It's separate from the game server so a busy game can't slow the site, and it sits on the Public VLAN so a hacked site can't reach the rest of the lab.
+Runs your public sites: the main website (XAMPP) and Discord bot, plus the wiki and forum. Cloudflare Tunnel publishes them without opening ports, and it sits on the Public VLAN so a hacked site can't reach the rest of the lab.
 
 ## Hardware
 
@@ -28,8 +28,12 @@ Runs your website and Discord bot. It's separate from the game server so a busy 
 | Service | Job | Runs as | Status | Notes |
 | --- | --- | --- | --- | --- |
 | Veeam Agent (Windows) | Image backups of the Windows boxes | Native (Windows) | Planned | Free edition; saves to a share on bak-01. |
-| Website (XAMPP) | Apache + MariaDB + PHP | Bare metal | To migrate | Lock down XAMPP defaults first. |
+| Website (XAMPP) | Apache + MariaDB + PHP | XAMPP | To migrate | Lock down XAMPP defaults first. |
+| Cloudflare Tunnel (cloudflared) | Publishes the websites without opening ports | Native (.deb / Windows service) | Planned | Your domain's DNS stays at Cloudflare. |
 | Discord bot (discord.py) | Your bot | Scheduled task | To migrate | Start at boot, run without login, restart on failure. |
+| Ghost | Blog | Native (ghost-cli) | Decide | From the plan doc — still want a blog? |
+| Wiki (existing) | Wiki | Native | To migrate | Which software? (Open Questions) |
+| Forum (existing) | Forum | Native | To migrate | Which software? (Open Questions) |
 
 ## Build log
 

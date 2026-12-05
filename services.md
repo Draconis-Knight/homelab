@@ -15,31 +15,31 @@ The lab's front door. It sits between the internet and everything else, splits t
 
 Watches logins and web traffic for attacks and shares a blocklist with thousands of other users, so known attackers are blocked at the firewall before they reach your sites.
 
-**Runs on:** [proxy-01](machines/proxy-01.md) + [fw-01](machines/fw-01.md) · **Status:** Planned · **Phase:** 1 / 4
+**Runs on:** [fw-01](machines/fw-01.md) · **Status:** Planned · **Phase:** 1 / 4
 
-### AdGuard Home (×2)
+### AdGuard Home
 
-The lab's DNS server. It blocks ads, trackers and malware sites for every device on the network, including phones and TVs that can't run an ad blocker. Two copies, so the internet keeps working if one is down.
+The lab's DNS filter, running on the firewall. It blocks ads, trackers and malware sites for every device on the network, including phones and TVs that can't run an ad blocker.
 
-**Runs on:** [dns-01](machines/dns-01.md) + [mgmt-01](machines/mgmt-01.md) · **Status:** Planned · **Phase:** 3
+**Runs on:** [fw-01](machines/fw-01.md) · **Status:** Planned · **Phase:** 3
 
 ### Caddy
 
-Gives each app a proper web address with a padlock (HTTPS), getting and renewing the certificates by itself. One short config file covers every site, with no Docker needed.
+Gives each app a proper web address with a padlock (HTTPS), getting and renewing the certificates by itself. It runs as a plugin on the firewall, so every web app has one front door.
 
-**Runs on:** [proxy-01](machines/proxy-01.md) · **Status:** Planned · **Phase:** 3
+**Runs on:** [fw-01](machines/fw-01.md) · **Status:** Planned · **Phase:** 3
 
 ### Vaultwarden
 
 Your own password manager, working with the Bitwarden apps on phone and browser. Every password and key for the lab lives here, never in notes or this repo.
 
-**Runs on:** [vault-01](machines/vault-01.md) · **Status:** Planned · **Phase:** 4
+**Runs on:** [sec-01](machines/sec-01.md) · **Status:** Planned · **Phase:** 4
 
 ### Authelia
 
 Puts one login page with two-factor authentication in front of every admin page, so a leaked password alone can't get anyone into Semaphore, AdGuard or the firewall.
 
-**Runs on:** [proxy-01](machines/proxy-01.md) · **Status:** Planned · **Phase:** 4
+**Runs on:** [sec-01](machines/sec-01.md) · **Status:** Planned · **Phase:** 4
 
 ## Backups and management
 
@@ -65,7 +65,7 @@ Stores files across several drives so one dead drive loses nothing, and checks t
 
 Ansible writes down how each server should be set up (a 'playbook') and applies it to every machine at once; Semaphore gives it a web page and a schedule. With one job per box, this is what keeps 20 machines patched and consistent with one click.
 
-**Runs on:** [mgmt-01](machines/mgmt-01.md) · **Status:** Planned · **Phase:** 3
+**Runs on:** [n8n-01](machines/n8n-01.md) · **Status:** Planned · **Phase:** 3
 
 ## Monitoring and remote access
 
@@ -73,43 +73,37 @@ Ansible writes down how each server should be set up (a 'playbook') and applies 
 
 Checks every service every minute and alerts your phone when something goes down, so you hear about problems before anyone else does.
 
-**Runs on:** [mgmt-01](machines/mgmt-01.md) (today: [mon-01](machines/mon-01.md)) · **Status:** To migrate · **Phase:** 3
+**Runs on:** [mon-01](machines/mon-01.md) (today: [old-gateway](machines/old-gateway.md)) · **Status:** To migrate · **Phase:** 3
+
+### Prometheus + Grafana
+
+Prometheus collects detailed performance numbers from every machine; Grafana turns them into dashboards and history graphs, so you can see trends like a drive filling up over months.
+
+**Runs on:** [mon-01](machines/mon-01.md) (today: [old-gateway](machines/old-gateway.md)) · **Status:** To migrate · **Phase:** 3
 
 ### Beszel
 
 Shows CPU, RAM, disk and network graphs for every machine on one page, so you spot a box running out of space or memory before it falls over.
 
-**Runs on:** [mgmt-01](machines/mgmt-01.md) · **Status:** Planned · **Phase:** 3
+**Runs on:** [mon-01](machines/mon-01.md) · **Status:** Planned · **Phase:** 3
 
 ### Homepage
 
 A start page with a tile and live status for every service, so you don't need 30 bookmarks.
 
-**Runs on:** [mgmt-01](machines/mgmt-01.md) · **Status:** Planned · **Phase:** 3
-
-### Prometheus + Grafana
-
-Collects detailed performance numbers and draws them as dashboards. Powerful but heavy; the rebuild uses Beszel for most of this, so it may be retired.
-
-**Runs on:** not decided yet (today: [mon-01](machines/mon-01.md)) · **Status:** Decide · **Phase:** 3
+**Runs on:** [mon-01](machines/mon-01.md) · **Status:** Planned · **Phase:** 3
 
 ### RustDesk server
 
 Your own relay for RustDesk remote desktop, so you can control your PCs from anywhere without the connection going through someone else's servers.
 
-**Runs on:** [mgmt-01](machines/mgmt-01.md) (today: Existing box) · **Status:** To migrate · **Phase:** 3
+**Runs on:** [sec-01](machines/sec-01.md) (today: Existing box) · **Status:** To migrate · **Phase:** 3
 
-## Websites and code
-
-### Forgejo
-
-Your own GitHub. It keeps the website, bot and Ansible code with full history, so you can see what changed and roll back a bad edit.
-
-**Runs on:** [mgmt-01](machines/mgmt-01.md) · **Status:** Planned · **Phase:** 5
+## Websites
 
 ### Website (XAMPP)
 
-Runs your website: Apache serves the pages, PHP runs the code and MariaDB stores the data. Moving it to its own box frees game-01 to be just a game server.
+Runs your main website: Apache serves the pages, PHP runs the code and MariaDB stores the data. Moving it to its own box frees game-01 to be just a game server.
 
 **Runs on:** [web-01](machines/web-01.md) (today: [game-01](machines/game-01.md)) · **Status:** To migrate · **Phase:** 5
 
@@ -119,31 +113,63 @@ Your Python Discord bot. As a scheduled task on web-01 it starts at boot and res
 
 **Runs on:** [web-01](machines/web-01.md) (today: [game-01](machines/game-01.md)) · **Status:** To migrate · **Phase:** 5
 
+### Cloudflare Tunnel (cloudflared)
+
+A small program on each web box that connects out to Cloudflare, so your sites are reachable from the internet without opening any ports on your firewall. Cloudflare also hides your home IP and blocks a lot of attack traffic.
+
+**Runs on:** [web-01](machines/web-01.md) + [web-02](machines/web-02.md) · **Status:** Planned · **Phase:** 5
+
+### Wiki (existing)
+
+Your existing wiki, moved onto web-01 so it's patched and backed up nightly with everything else.
+
+**Runs on:** [web-01](machines/web-01.md) (today: TBD) · **Status:** To migrate · **Phase:** 5
+
+### Forum (existing)
+
+Your existing forum, moved onto web-01 so it's patched and backed up nightly with everything else.
+
+**Runs on:** [web-01](machines/web-01.md) (today: TBD) · **Status:** To migrate · **Phase:** 5
+
 ### Ghost
 
 A clean blogging platform with a good editor, for writing posts about the build or anything else.
 
-**Runs on:** [web-02](machines/web-02.md) · **Status:** Planned · **Phase:** 5
+**Runs on:** [web-01](machines/web-01.md) · **Status:** Decide · **Phase:** 5
 
-### Wiki (existing)
+### Timecard + recipe sites
 
-Your existing wiki, moved into its own container so it's patched and backed up nightly with everything else.
-
-**Runs on:** [web-02](machines/web-02.md) (today: TBD) · **Status:** To migrate · **Phase:** 5
-
-### Forum (existing)
-
-Your existing forum, moved into its own container so it's patched and backed up nightly with everything else.
+Your timecard app and recipe website, on their own XAMPP box so they don't share a database or downtime with the main website.
 
 **Runs on:** [web-02](machines/web-02.md) (today: TBD) · **Status:** To migrate · **Phase:** 5
 
-## Photos, files, media and home
+## Personal cloud
 
 ### Nextcloud + Memories
 
-Your own Google Drive, Calendar and Photos in one: sync files between devices, keep calendar and contacts on your phone, and have the phone app back up every photo, with a timeline and face search from the Memories and Recognize apps.
+Your own Google Drive / OneDrive: files from any device or browser, share links, calendar and contacts on your phone, and automatic phone photo upload with a timeline from the Memories app. The files themselves live on TrueNAS.
 
 **Runs on:** [cloud-01](machines/cloud-01.md) · **Status:** Planned · **Phase:** 6
+
+### Syncthing
+
+Keeps chosen folders identical between your PCs, straight from one to the other, with cloud-01 as the always-on copy. Fast and simple, but no web page or calendar — that's Nextcloud's job.
+
+**Runs on:** [cloud-01](machines/cloud-01.md) (+ your PCs) · **Status:** Planned · **Phase:** 6
+
+### Gitea
+
+Your own GitHub. It keeps the website, bot, timecard, recipe and Ansible code with full history, so you can see what changed and roll back a bad edit.
+
+**Runs on:** [cloud-01](machines/cloud-01.md) · **Status:** Planned · **Phase:** 5
+
+### Immich
+
+Google Photos on your own hardware: automatic phone backup, a fast timeline, face and object search. It only officially installs with Docker, so it waits in Leftovers; Nextcloud covers photos until then.
+
+**Runs on:** [cloud-01](machines/cloud-01.md) · **Status:** On hold · **Phase:** 10
+
+## Media, home and games
 
 ### Jellyfin
 

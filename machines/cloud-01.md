@@ -1,12 +1,12 @@
 # cloud-01 — Lenovo (pick from the 15) — fastest i5/i7 + biggest SSD
 
-**Role:** Nextcloud + Memories: files, calendar, contacts and phone photo backup  
+**Role:** Personal cloud: Nextcloud, Syncthing, Gitea (Immich later) — files stored on TrueNAS  
 **Status:** Incoming  
 **Build phase:** Phase 6
 
 ## What this machine does
 
-Your own cloud: Nextcloud keeps your files, calendar and contacts in sync, and its Memories app backs up and organises your phone photos. It gets the biggest drive of the Lenovos.
+Your personal cloud, like Google Drive or OneDrive: Nextcloud for files, calendar, contacts and photo upload, Syncthing for folder sync between PCs, and Gitea for code. The apps run here; the files live on TrueNAS.
 
 ## Hardware
 
@@ -27,7 +27,10 @@ Your own cloud: Nextcloud keeps your files, calendar and contacts in sync, and i
 
 | Service | Job | Runs as | Status | Notes |
 | --- | --- | --- | --- | --- |
-| Nextcloud + Memories | Files, calendar, contacts, photo backup | Native (Apache + PHP + MariaDB) | Planned | Memories = photo timeline, Recognize = faces. Replaces Immich (Docker-only). |
+| Gitea | Your own GitHub for code + playbooks | Native (binary) | Planned | Cortana proposes playbook changes here. |
+| Nextcloud + Memories | Files, calendar, contacts, photo backup | Native (Apache + PHP + MariaDB) | Planned | Your Google Drive / OneDrive. Data on TrueNAS once nas-01 is ready. |
+| Syncthing | Keeps folders in sync between your PCs | Native (apt) | Planned | cloud-01 is the always-on copy. |
+| Immich | Google Photos-style photo backup | No official native install | On hold | Leftovers: try the community native installer last. Its AI can use cortana. Nextcloud Memories covers photos until then. |
 
 ## Build log
 

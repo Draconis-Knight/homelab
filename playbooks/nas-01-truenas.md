@@ -1,7 +1,7 @@
 # Playbook — nas-01 (TrueNAS on the PowerEdge 2900)
 
 **Machine:** [nas-01](../machines/nas-01.md) — Dell PowerEdge 2900, 8 hot-swap bays, PERC 5/i RAID card  
-**Job:** copy 2 of every backup (bak-01 syncs its Borg backups here), plus shared files. Photos and Nextcloud files stay on cloud-01 until the 2900 has an HBA and bigger drives.  
+**Job:** the storage behind your personal cloud (Nextcloud, Syncthing and Gitea on cloud-01 keep their files here) and copy 2 of every backup (bak-01 syncs its Borg backups here). The apps run on cloud-01, not on TrueNAS itself: TrueNAS "Apps" are Docker underneath, and this plan stays native. Until the 2900 has an HBA and bigger drives, the cloud files stay on cloud-01's SSD.  
 **Tracker:** Drives tab (bays + pool planner + datasets), Action Plan Phases 0, 2 and 6.
 
 Work down the stages in order. Each one ends with a **Done when** test; don't start the next stage until it passes. Log what you did in the [nas-01 journal](../machines/nas-01.md).
@@ -98,7 +98,7 @@ The old install sat on a PERC virtual disk, so the HBA may not boot it. Start cl
 | --- | --- | --- |
 | Hostname | Network → Global Configuration | `nas-01` |
 | IP address | Network → Interfaces | Static, on today's LAN. It moves to VLAN 20 Servers in Phase 6. Write it in the Machines tab. |
-| DNS | Network → Global Configuration | Your router for now; AdGuard (dns-01, mgmt-01) after Phase 3 |
+| DNS | Network → Global Configuration | Your router for now; AdGuard on fw-01 after Phase 3 |
 | Time zone | System → General Settings | Your local zone |
 | Updates | System → Update | Latest stable release |
 | SSH | System → Services | Off unless you need it; key login only if on |
@@ -136,13 +136,14 @@ One dataset per job, so each gets its own share, permissions and snapshot schedu
 | --- | --- | --- | --- | --- |
 | `tank/backups/borg` | NFS | bak-01 only | Daily, keep 14 | Copy 2 of the Borg backups (Phase 2) |
 | `tank/backups/pcs` | SMB | Your PCs | Daily, keep 14 | PC backups (Windows File History or Veeam Agent) |
+| `tank/cloud` | NFS | cloud-01 only | Hourly keep 24, daily keep 30 | Your personal cloud: Nextcloud, Syncthing and Gitea data |
 | `tank/files` | SMB | You | Hourly keep 24, daily keep 30 | Documents and personal files |
 | `tank/exports` | NFS + SMB | n8n, Cortana, you | Daily, keep 30 | Config exports: OPNsense, n8n workflows, switch, HA |
 | `tank/cortana` | NFS | cortana only | Daily, keep 14 | Cortana's notes and memory backups (models stay on her SSD) |
 | `scratch/isos` | SMB | You | None | Installer ISOs (Ubuntu, OPNsense, Kali) for setting up the Lenovos |
 | `scratch/temp` | SMB | You | None | Downloads, short-term junk |
 
-**Not on nas-01 (yet):** photos and Nextcloud files stay on cloud-01 until the HBA and bigger drives are in. Jellyfin media stays on media-01.
+**Not on nas-01 (yet):** the personal-cloud files (`tank/cloud`) stay on cloud-01's SSD until the HBA and bigger drives are in; then move Nextcloud's data folder over and point Syncthing and Gitea at the share. Jellyfin media stays on media-01.
 
 **Access rules:**
 
@@ -180,7 +181,7 @@ One dataset per job, so each gets its own share, permissions and snapshot schedu
 | When | Step |
 | --- | --- |
 | Phase 2 | On bak-01, mount `nas-01:/mnt/tank/backups/borg` and add a nightly job that copies the Borg repositories to it (`rsync -a --delete`, after the night's backups finish). That's copy 2; the USB drive off-site is copy 3. |
-| Phase 3 | Add nas-01 to Uptime Kuma (ping + web UI) and Beszel on mgmt-01. |
+| Phase 3 | Add nas-01 to Uptime Kuma (ping + web UI), Beszel and Grafana on mon-01. |
 | Phase 6 | Move nas-01 to VLAN 20 Servers. Update its IP here, in the Machines tab and in every NFS host list. |
 | Phase 8 | Cortana + n8n: create a **read-only** admin user and an API key for it. Store the key in n8n's credentials as `<TRUENAS_API_KEY>`. Build the daily "NAS health" workflow: pool status, SMART results, free space → Cortana. |
 

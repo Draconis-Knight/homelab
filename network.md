@@ -11,23 +11,23 @@ How the lab is wired. VLAN numbers and what each is for are in the [README](READ
 | Port | Device(s) | Mode | Untagged | Tagged | PoE | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [fw-01](machines/fw-01.md) (LAN card) | Trunk | 10 | 20, 30, 40, 50, 60, 70 | No | Carries every VLAN to the firewall, which routes between them. fw-01's WAN port goes to the ISP modem, not this switch. |
-| 2 | [mgmt-01](machines/mgmt-01.md) | Access | 10 | — | No | Management box: Ansible, monitoring, Forgejo, AdGuard #2. |
-| 3 | [cortana](machines/cortana.md) | Access | 10 | — | No | Management, so she can reach every host's monitoring and Ansible. |
-| 4 | [n8n-01](machines/n8n-01.md) | Access | 10 | — | No | Next to Cortana, who drives it. |
-| 5 | [dns-01](machines/dns-01.md) | Access | 20 | — | No | Firewall rules let every VLAN reach it for DNS only. |
-| 6 | [vault-01](machines/vault-01.md) | Access | 20 | — | No | Reachable only over WireGuard. |
-| 7 | [cloud-01](machines/cloud-01.md) | Access | 20 | — | No | Published to the internet through proxy-01. |
+| 2 | [mon-01](machines/mon-01.md) | Access | 10 | — | No | Monitoring: needs to reach every box. |
+| 3 | [cortana](machines/cortana.md) | Access | 10 | — | No | Management, so she can reach monitoring and Ansible. |
+| 4 | [n8n-01](machines/n8n-01.md) | Access | 10 | — | No | n8n + Ansible, next to Cortana. |
+| 5 | [sec-01](machines/sec-01.md) | Access | 20 | — | No | Vaultwarden reachable only over WireGuard. |
+| 6 | [cloud-01](machines/cloud-01.md) | Access | 20 | — | No | Personal cloud; files on nas-01. |
+| 7 | [bak-01](machines/bak-01.md) | Access | 20 | — | No |  |
 | 8 | Wi-Fi access point | Trunk | 10 | 40, 50, 60 | Yes | One Wi-Fi name per VLAN: Home, IoT, Guest. Port 8 has PoE (ports 1–8 do), 802.3af = 15.4 W max: check the AP's power draw. |
-| 9 | [bak-01](machines/bak-01.md) | Access | 20 | — | No |  |
-| 10 | [nas-01](machines/nas-01.md) | Access | 20 | — | No |  |
-| 11 | [media-01](machines/media-01.md) | Access | 20 | — | No |  |
-| 12 | SW-4 Linksys → [proxy-01](machines/proxy-01.md), [web-01](machines/web-01.md), [web-02](machines/web-02.md), [mail-01](machines/mail-01.md), [game-01](machines/game-01.md) | Access | 30 | — | No | All five Public boxes share one port through the unmanaged Linksys (8 ports, 3 free). |
-| 13 | [ha-01](machines/ha-01.md) | Access | 50 | — | No | Home Assistant lives with the IoT devices it controls. |
-| 14 | SW-1 D-Link → Lab bench | Access | 70 | — | No | lab-01, lab-02, kali-01, spare-01. Isolated: can't reach Management or Home. |
-| 15 | SW-2 D-Link → Home (your PCs) | Access | 40 | — | No | Gaming PC, laptop dock, printer. |
+| 9 | [nas-01](machines/nas-01.md) | Access | 20 | — | No |  |
+| 10 | [media-01](machines/media-01.md) | Access | 20 | — | No |  |
+| 11 | SW-4 Linksys → [web-01](machines/web-01.md), [web-02](machines/web-02.md), [mail-01](machines/mail-01.md), [game-01](machines/game-01.md) | Access | 30 | — | No | All four Public boxes share one port through the unmanaged Linksys (8 ports, 4 free). |
+| 12 | [ha-01](machines/ha-01.md) | Access | 50 | — | No | Home Assistant lives with the IoT devices it controls. |
+| 13 | SW-1 D-Link → Lab bench | Access | 70 | — | No | kali-01, lab-01, lab-02, spares. Isolated: can't reach Management or Home. |
+| 14 | SW-2 D-Link → Home (your PCs) | Access | 40 | — | No | Gaming PC, laptop dock, printer. |
+| 15 | Free | — | — | — | No | Room for spare-02 / spare-03 when they get a job. |
 | 16 | Spare / setup port | Access | 10 | — | No | Plug a laptop in here to manage the switch. |
 
-**Not on the map:** fw-02 (cold spare, unplugged until needed). mon-01 retires once Uptime Kuma moves to mgmt-01; until then it can plug into the Lab bench switch (port 14). All 16 ports are 1 GbE; only ports 1–8 have PoE (802.3af, ~76 W shared).
+**Not on the map:** fw-02 (cold spare, unplugged until needed). old-gateway (today's monitoring box) retires once mon-01 takes over; until then it can plug into the Lab bench switch (port 13). All 16 ports are 1 GbE; only ports 1–8 have PoE (802.3af, ~76 W shared).
 
 ## Setting it up (Phase 1)
 
@@ -41,4 +41,4 @@ Do this with fw-01 already running OPNsense with its VLANs created, so every VLA
 6. Tick **Cable In?** and **Set On Switch?** for each port on the Network Gear tab as you go; a row turns green when both are Yes.
 7. Download the switch config again and save it to `tank/exports` on nas-01 once that exists.
 
-**Done when:** a laptop on port 15 (Home) gets an address in the Home VLAN and reaches the internet, a laptop on port 14 (Lab) can't open mgmt-01's Semaphore page, and the switch's web page only loads from the Management VLAN.
+**Done when:** a laptop on port 14 (Home) gets an address in the Home VLAN and reaches the internet, a laptop on port 13 (Lab) can't open the Semaphore page on n8n-01, and the switch's web page only loads from the Management VLAN.

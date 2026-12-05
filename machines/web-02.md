@@ -1,12 +1,12 @@
 # web-02 — Lenovo (pick from the 15) — any i5
 
-**Role:** Ghost blog + wiki + forum  
+**Role:** Timecard + recipe sites (XAMPP)  
 **Status:** Incoming  
 **Build phase:** Phase 5
 
 ## What this machine does
 
-Runs the blog (Ghost), the wiki and the forum, on the Public VLAN behind proxy-01, so a problem with one of these sites can't reach the rest of the lab.
+Runs your timecard and recipe websites on their own XAMPP install, separate from the main website.
 
 ## Hardware
 
@@ -17,7 +17,7 @@ Runs the blog (Ghost), the wiki and the forum, on the Public VLAN behind proxy-0
 | RAM | 8–16 GB |
 | Storage | SSD |
 | Network | Onboard |
-| OS | Ubuntu Server 24.04 |
+| OS | TBD (XAMPP) |
 | VLAN | 30 Public |
 | IP address | TBD |
 
@@ -25,9 +25,8 @@ Runs the blog (Ghost), the wiki and the forum, on the Public VLAN behind proxy-0
 
 | Service | Job | Runs as | Status | Notes |
 | --- | --- | --- | --- | --- |
-| Ghost | Blog | Native (ghost-cli) | Planned |  |
-| Wiki (existing) | Wiki | Native | To migrate | Which software? (Open Questions) |
-| Forum (existing) | Forum | Native | To migrate | Which software? (Open Questions) |
+| Cloudflare Tunnel (cloudflared) | Publishes the websites without opening ports | Native (.deb / Windows service) | Planned | Your domain's DNS stays at Cloudflare. |
+| Timecard + recipe sites | Your timecard app + recipe site | XAMPP | To migrate | Where do they run today? (Open Questions) |
 
 ## Build log
 
