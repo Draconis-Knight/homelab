@@ -4,6 +4,10 @@
 **Status:** Available  
 **Build phase:** —
 
+## What this machine does
+
+An older laptop in the lab pool: a portable test machine, or a screen and keyboard to plug into a server.
+
 ## Hardware
 
 | Item | Value |

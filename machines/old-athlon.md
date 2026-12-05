@@ -4,6 +4,10 @@
 **Status:** Available  
 **Build phase:** —
 
+## What this machine does
+
+An older desktop in the lab pool, free for experiments, test installs or parts.
+
 ## Hardware
 
 | Item | Value |

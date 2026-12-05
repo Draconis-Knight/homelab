@@ -4,6 +4,10 @@
 **Status:** Incoming  
 **Build phase:** Phase 6
 
+## What this machine does
+
+The lab box. It runs the Kali VM and is where you try things out, on its own isolated network so experiments can't break anything that matters.
+
 ## Hardware
 
 | Item | Value |

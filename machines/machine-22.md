@@ -4,6 +4,10 @@
 **Status:** Building  
 **Build phase:** —
 
+## What this machine does
+
+A machine still being set up. Its job will be decided once it's ready.
+
 ## Hardware
 
 | Item | Value |

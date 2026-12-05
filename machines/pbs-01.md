@@ -4,6 +4,10 @@
 **Status:** Incoming  
 **Build phase:** Phase 2
 
+## What this machine does
+
+The backup server. Every night it copies every VM and container from the cluster, so a mistake or a dead drive can be undone. It's a separate box so a cluster problem can't take the backups with it.
+
 ## Hardware
 
 | Item | Value |

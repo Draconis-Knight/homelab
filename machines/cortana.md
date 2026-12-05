@@ -4,6 +4,10 @@
 **Status:** Building  
 **Build phase:** Phase 8 (can start now)
 
+## What this machine does
+
+The AI box and Cortana's permanent home. It runs AI models on its own GPUs, and through n8n and Ansible it will report on the lab and help run it, without sending your data to the cloud.
+
 ## Hardware
 
 | Item | Value |

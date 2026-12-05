@@ -4,6 +4,10 @@
 **Status:** Running  
 **Build phase:** Phase 6
 
+## What this machine does
+
+Today's Kali Linux box for security testing. A Kali VM on lab-01 replaces it once that's ready.
+
 ## Hardware
 
 | Item | Value |

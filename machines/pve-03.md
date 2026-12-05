@@ -4,6 +4,10 @@
 **Status:** Incoming  
 **Build phase:** Phase 2
 
+## What this machine does
+
+Proxmox node 3, the personal-data node: photo backup (Immich) and files, calendar and contacts (Nextcloud).
+
 ## Hardware
 
 | Item | Value |

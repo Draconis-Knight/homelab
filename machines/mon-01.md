@@ -4,6 +4,10 @@
 **Status:** Running  
 **Build phase:** Phase 3
 
+## What this machine does
+
+Today's monitoring box: Uptime Kuma, Prometheus and Grafana watch the lab. Once monitoring moves into containers on pve-05, it joins the lab pool.
+
 ## Hardware
 
 | Item | Value |

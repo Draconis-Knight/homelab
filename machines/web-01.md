@@ -4,6 +4,10 @@
 **Status:** Incoming  
 **Build phase:** Phase 5
 
+## What this machine does
+
+Runs your website and Discord bot. It's separate from the game server so a busy game can't slow the site, and it sits on the Public VLAN so a hacked site can't reach the rest of the lab.
+
 ## Hardware
 
 | Item | Value |

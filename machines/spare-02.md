@@ -4,6 +4,10 @@
 **Status:** Incoming  
 **Build phase:** —
 
+## What this machine does
+
+A spare Lenovo. It can replace a failed node quickly, donate RAM or drives, or become a dedicated box for a new project.
+
 ## Hardware
 
 | Item | Value |

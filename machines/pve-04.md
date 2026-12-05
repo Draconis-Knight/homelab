@@ -4,6 +4,10 @@
 **Status:** Incoming  
 **Build phase:** Phase 2
 
+## What this machine does
+
+Proxmox node 4. It runs email (mailcow), which needs a lot of RAM to itself.
+
 ## Hardware
 
 | Item | Value |

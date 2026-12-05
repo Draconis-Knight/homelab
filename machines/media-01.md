@@ -4,6 +4,10 @@
 **Status:** Running  
 **Build phase:** Phase 6
 
+## What this machine does
+
+The media server. It runs Jellyfin to stream movies, TV and music around the house, and has plenty of drive bays for the library.
+
 ## Hardware
 
 | Item | Value |

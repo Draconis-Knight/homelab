@@ -4,6 +4,10 @@
 **Status:** Incoming  
 **Build phase:** Phase 2
 
+## What this machine does
+
+Proxmox node 2. It runs the second DNS filter, plus code hosting (Forgejo), the blog, the wiki and the forum.
+
 ## Hardware
 
 | Item | Value |

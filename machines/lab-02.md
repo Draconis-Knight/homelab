@@ -4,6 +4,10 @@
 **Status:** Incoming  
 **Build phase:** As needed
 
+## What this machine does
+
+A second test box, for trying Ansible playbooks and upgrades before running them on the real servers.
+
 ## Hardware
 
 | Item | Value |

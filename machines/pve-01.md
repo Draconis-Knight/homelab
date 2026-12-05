@@ -4,6 +4,10 @@
 **Status:** Incoming  
 **Build phase:** Phase 2
 
+## What this machine does
+
+Proxmox node 1, the security node. It hosts the services that guard everything else: DNS filtering, the password manager, the login gateway and the web proxy.
+
 ## Hardware
 
 | Item | Value |

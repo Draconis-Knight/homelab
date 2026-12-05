@@ -4,6 +4,10 @@
 **Status:** Running  
 **Build phase:** Phase 6
 
+## What this machine does
+
+The game server. Today it also runs the website and Discord bot; once those move to web-01 it only hosts games for you and your friends.
+
 ## Hardware
 
 | Item | Value |

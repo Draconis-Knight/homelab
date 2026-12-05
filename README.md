@@ -4,7 +4,9 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 
 - **Plan:** a 15-Lenovo rebuild with an OPNsense firewall, a 5-node Proxmox cluster, Proxmox Backup Server, and an AI box (Cortana) that helps run the lab.
 - **Tracker:** [`Homelab_Master_Tracker_v5.xlsx`](Homelab_Master_Tracker_v5.xlsx) — action plan, machines, services, drives, shopping, open questions.
+- **Services:** [`services.md`](services.md) — every app in plain English: what it does, why it's here, and where it runs.
 - **Journals:** one page per machine in [`machines/`](machines/).
+- **Playbooks:** step-by-step build guides in [`playbooks/`](playbooks/) — start with [nas-01 TrueNAS](playbooks/nas-01-truenas.md).
 
 ## Machines
 
@@ -46,7 +48,7 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 
 | Host | Machine | Role | Status | VLAN |
 | --- | --- | --- | --- | --- |
-| [n8n-01](machines/n8n-01.md) | Lenovo ThinkCentre M720s | n8n until its new container is proven → lab pool | Installed - needs config | — |
+| [n8n-01](machines/n8n-01.md) | Lenovo ThinkCentre M720s | n8n until its new container is proven → lab pool | Running | — |
 | [mon-01](machines/mon-01.md) | Gateway DX4831 | Uptime Kuma until it moves to pve-05 → lab pool | Running | — |
 | [kali-01](machines/kali-01.md) | HP Compaq 500 Pro SFF | Kali today → replaced by lab-01 VM | Running | 70 Lab |
 | [old-athlon](machines/old-athlon.md) | MSI desktop — Athlon X4 | Lab pool | Available | — |

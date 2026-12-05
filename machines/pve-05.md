@@ -4,6 +4,10 @@
 **Status:** Incoming  
 **Build phase:** Phase 2
 
+## What this machine does
+
+Proxmox node 5, the management node: automation (n8n, Ansible), monitoring (Uptime Kuma, Beszel), the remote desktop relay and the start page.
+
 ## Hardware
 
 | Item | Value |
