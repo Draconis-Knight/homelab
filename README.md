@@ -19,8 +19,8 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 | [fw-02](machines/fw-02.md) | Lenovo M710e SFF (same build) | Cold-spare firewall with fw-01's config + plugins | Incoming | Edge |
 | [sec-01](machines/sec-01.md) | Lenovo (pick from the 15) — any i5 | Security overflow: what can't run on the firewall — Vaultwarden, Authelia, RustDesk server | Incoming | 20 Servers |
 | [mon-01](machines/mon-01.md) | Lenovo (pick from the 15) — any i5 | Monitoring: Uptime Kuma, Prometheus + Grafana, Beszel, Homepage | Incoming | 10 Management |
-| [web-01](machines/web-01.md) | Lenovo (pick from the 15) — any i5 | Public sites: website (XAMPP) + Discord bot, wiki, forum, via Cloudflare | Incoming | 30 Public |
-| [web-02](machines/web-02.md) | Lenovo (pick from the 15) — any i5 | Timecard + recipe sites (XAMPP) | Incoming | 30 Public |
+| [web-01](machines/web-01.md) | Lenovo (pick from the 15) — any i5 | Public sites: Dracon-Gaming website (forum, wiki), book site, DJ site (XAMPP) + Discord bot, via Cloudflare | Incoming | 30 Public |
+| [web-02](machines/web-02.md) | Lenovo (pick from the 15) — any i5 | Timecard + recipe sites (XAMPP) — home-only for now | Incoming | 20 Servers |
 | [cloud-01](machines/cloud-01.md) | Lenovo (pick from the 15) — fastest i5/i7 | Personal cloud: Nextcloud, Syncthing, Gitea (Immich later) — files stored on TrueNAS | Incoming | 20 Servers |
 | [mail-01](machines/mail-01.md) | Lenovo (pick from the 15) — fast i5/i7 | Email: iRedMail (mail server, webmail, spam + virus filter) | Incoming | 30 Public |
 | [bak-01](machines/bak-01.md) | Lenovo M710e SFF + big 3.5 in. drive | Backup server: BorgBackup for every Linux box + Windows image backups | Incoming | 20 Servers |
@@ -63,8 +63,8 @@ Which device plugs into which switch port, and how to set up the switch: [networ
 | VLAN | Name | What lives there |
 | --- | --- | --- |
 | 10 | Management | Admin access, monitoring (mon-01), automation (n8n-01), AI box (cortana) |
-| 20 | Servers | Security overflow (sec-01), personal cloud (cloud-01), backups, TrueNAS, Jellyfin |
-| 30 | Public | Websites (web-01, web-02), mail, game server |
+| 20 | Servers | Security overflow (sec-01), personal cloud (cloud-01), timecard + recipes (web-02, home-only), backups, TrueNAS, Jellyfin |
+| 30 | Public | Public websites (web-01: Dracon-Gaming, book, DJ), mail, game server |
 | 40 | Home | Personal PCs and phones |
 | 50 | IoT | Smart-home devices, Home Assistant |
 | 60 | Guest | Guest Wi-Fi |

@@ -1,12 +1,12 @@
 # web-01 — Lenovo (pick from the 15) — any i5
 
-**Role:** Public sites: website (XAMPP) + Discord bot, wiki, forum, via Cloudflare  
+**Role:** Public sites: Dracon-Gaming website (forum, wiki), book site, DJ site (XAMPP) + Discord bot, via Cloudflare  
 **Status:** Incoming  
 **Build phase:** Phase 5
 
 ## What this machine does
 
-Runs your public sites: the main website (XAMPP) and Discord bot, plus the wiki and forum. Cloudflare Tunnel publishes them without opening ports, and it sits on the Public VLAN so a hacked site can't reach the rest of the lab.
+Runs your public sites: the Dracon-Gaming website with its wiki and forum, the book site and the DJ site (each on its own address), plus the Discord bot. Cloudflare Tunnel publishes them without opening ports, and it sits on the Public VLAN so a hacked site can't reach the rest of the lab.
 
 ## Hardware
 
@@ -28,12 +28,13 @@ Runs your public sites: the main website (XAMPP) and Discord bot, plus the wiki 
 | Service | Job | Runs as | Status | Notes |
 | --- | --- | --- | --- | --- |
 | Veeam Agent (Windows) | Image backups of the Windows boxes | Native (Windows) | Planned | Free edition; saves to a share on bak-01. |
-| Website (XAMPP) | Apache + MariaDB + PHP | XAMPP | To migrate | Lock down XAMPP defaults first. |
+| Website (XAMPP) | Dracon-Gaming site: Apache + MariaDB + PHP | XAMPP | To migrate | Repo: Dracon-Gaming. Lock down XAMPP defaults first. |
+| Book + DJ sites | Your book site and DJ site, each on its own address | Apache virtual hosts (XAMPP) | Planned | Static pages built by their Python tools. Repos: book-site, Dj-Draconis. For now books.dracongaming.ca + dj.dracongaming.ca; own domain later. |
 | Cloudflare Tunnel (cloudflared) | Publishes the websites without opening ports | Native (.deb / Windows service) | Planned | Your domain's DNS stays at Cloudflare. |
 | Discord bot (discord.py) | Your bot | Scheduled task | To migrate | Start at boot, run without login, restart on failure. |
 | Ghost | Blog | Native (ghost-cli) | Decide | From the plan doc — still want a blog? |
-| Wiki (existing) | Wiki | Native | To migrate | Which software? (Open Questions) |
-| Forum (existing) | Forum | Native | To migrate | Which software? (Open Questions) |
+| Wiki (existing) | Wiki | Native | To migrate | Part of the Dracon-Gaming site. Which wiki software? (Open Questions) |
+| Forum (existing) | Forum | PHP (XAMPP) | To migrate | In Dracon-Gaming/forum — its layout looks like phpBB. |
 
 ## Build log
 

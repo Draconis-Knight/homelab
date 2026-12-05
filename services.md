@@ -107,6 +107,12 @@ Runs your main website: Apache serves the pages, PHP runs the code and MariaDB s
 
 **Runs on:** [web-01](machines/web-01.md) (today: [game-01](machines/game-01.md)) · **Status:** To migrate · **Phase:** 5
 
+### Book + DJ sites
+
+Your book site and DJ site, each with its own web address and folder on web-01, so they look and work as separate sites while sharing one server. Both are public through Cloudflare.
+
+**Runs on:** [web-01](machines/web-01.md) (today: laptop (repos)) · **Status:** Planned · **Phase:** 5
+
 ### Discord bot (discord.py)
 
 Your Python Discord bot. As a scheduled task on web-01 it starts at boot and restarts itself after a crash, without anyone logging in.
@@ -115,21 +121,21 @@ Your Python Discord bot. As a scheduled task on web-01 it starts at boot and res
 
 ### Cloudflare Tunnel (cloudflared)
 
-A small program on each web box that connects out to Cloudflare, so your sites are reachable from the internet without opening any ports on your firewall. Cloudflare also hides your home IP and blocks a lot of attack traffic.
+A small program on web-01 that connects out to Cloudflare, so your sites are reachable from the internet without opening any ports on your firewall. Cloudflare also hides your home IP and blocks a lot of attack traffic.
 
-**Runs on:** [web-01](machines/web-01.md) + [web-02](machines/web-02.md) · **Status:** Planned · **Phase:** 5
+**Runs on:** [web-01](machines/web-01.md) (web-02 later) · **Status:** Planned · **Phase:** 5
 
 ### Wiki (existing)
 
 Your existing wiki, moved onto web-01 so it's patched and backed up nightly with everything else.
 
-**Runs on:** [web-01](machines/web-01.md) (today: TBD) · **Status:** To migrate · **Phase:** 5
+**Runs on:** [web-01](machines/web-01.md) (today: [game-01](machines/game-01.md)) · **Status:** To migrate · **Phase:** 5
 
 ### Forum (existing)
 
 Your existing forum, moved onto web-01 so it's patched and backed up nightly with everything else.
 
-**Runs on:** [web-01](machines/web-01.md) (today: TBD) · **Status:** To migrate · **Phase:** 5
+**Runs on:** [web-01](machines/web-01.md) (today: [game-01](machines/game-01.md)) · **Status:** To migrate · **Phase:** 5
 
 ### Ghost
 
@@ -139,9 +145,9 @@ A clean blogging platform with a good editor, for writing posts about the build 
 
 ### Timecard + recipe sites
 
-Your timecard app and recipe website, on their own XAMPP box so they don't share a database or downtime with the main website.
+Your timecard app and recipe website, on their own XAMPP box so they don't share a database or downtime with the public sites. Home-only for now; Cloudflare Access can let invited friends in later.
 
-**Runs on:** [web-02](machines/web-02.md) (today: TBD) · **Status:** To migrate · **Phase:** 5
+**Runs on:** [web-02](machines/web-02.md) (today: laptop) · **Status:** To migrate · **Phase:** 5
 
 ## Personal cloud
 

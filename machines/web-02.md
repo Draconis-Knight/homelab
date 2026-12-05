@@ -1,12 +1,12 @@
 # web-02 — Lenovo (pick from the 15) — any i5
 
-**Role:** Timecard + recipe sites (XAMPP)  
+**Role:** Timecard + recipe sites (XAMPP) — home-only for now  
 **Status:** Incoming  
 **Build phase:** Phase 5
 
 ## What this machine does
 
-Runs your timecard and recipe websites on their own XAMPP install, separate from the main website.
+Runs your timecard and recipe websites on their own XAMPP install, home-only for now on the Servers VLAN. If friends need access later, Cloudflare Access can let in just the people you invite.
 
 ## Hardware
 
@@ -18,7 +18,7 @@ Runs your timecard and recipe websites on their own XAMPP install, separate from
 | Storage | SSD |
 | Network | Onboard |
 | OS | TBD (XAMPP) |
-| VLAN | 30 Public |
+| VLAN | 20 Servers |
 | IP address | TBD |
 
 ## What runs here
@@ -26,7 +26,7 @@ Runs your timecard and recipe websites on their own XAMPP install, separate from
 | Service | Job | Runs as | Status | Notes |
 | --- | --- | --- | --- | --- |
 | Cloudflare Tunnel (cloudflared) | Publishes the websites without opening ports | Native (.deb / Windows service) | Planned | Your domain's DNS stays at Cloudflare. |
-| Timecard + recipe sites | Your timecard app + recipe site | XAMPP | To migrate | Where do they run today? (Open Questions) |
+| Timecard + recipe sites | Your timecard app + recipe site | XAMPP | To migrate | Home-only for now. Code: timecard (PHP) and recipe folders on the laptop. |
 
 ## Build log
 

@@ -20,11 +20,11 @@ How the lab is wired. VLAN numbers and what each is for are in the [README](READ
 | 8 | Wi-Fi access point | Trunk | 10 | 40, 50, 60 | Yes | One Wi-Fi name per VLAN: Home, IoT, Guest. Port 8 has PoE (ports 1–8 do), 802.3af = 15.4 W max: check the AP's power draw. |
 | 9 | [nas-01](machines/nas-01.md) | Access | 20 | — | No |  |
 | 10 | [media-01](machines/media-01.md) | Access | 20 | — | No |  |
-| 11 | SW-4 Linksys → [web-01](machines/web-01.md), [web-02](machines/web-02.md), [mail-01](machines/mail-01.md), [game-01](machines/game-01.md) | Access | 30 | — | No | All four Public boxes share one port through the unmanaged Linksys (8 ports, 4 free). |
+| 11 | SW-4 Linksys → [web-01](machines/web-01.md), [mail-01](machines/mail-01.md), [game-01](machines/game-01.md) | Access | 30 | — | No | The Public boxes share one port through the unmanaged Linksys (8 ports, 5 free). |
 | 12 | [ha-01](machines/ha-01.md) | Access | 50 | — | No | Home Assistant lives with the IoT devices it controls. |
 | 13 | SW-1 D-Link → Lab bench | Access | 70 | — | No | kali-01, lab-01, lab-02, spares. Isolated: can't reach Management or Home. |
 | 14 | SW-2 D-Link → Home (your PCs) | Access | 40 | — | No | Gaming PC, laptop dock, printer. |
-| 15 | Free | — | — | — | No | Room for spare-02 / spare-03 when they get a job. |
+| 15 | [web-02](machines/web-02.md) | Access | 20 | — | No | Timecard + recipes, home-only. spare-02 / spare-03 can go on the Lab bench switch or the Linksys when they get a job. |
 | 16 | Spare / setup port | Access | 10 | — | No | Plug a laptop in here to manage the switch. |
 
 **Not on the map:** fw-02 (cold spare, unplugged until needed). old-gateway (today's monitoring box) retires once mon-01 takes over; until then it can plug into the Lab bench switch (port 13). All 16 ports are 1 GbE; only ports 1–8 have PoE (802.3af, ~76 W shared).
