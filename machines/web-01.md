@@ -15,7 +15,7 @@ Runs your public sites: the Dracon-Gaming website with its wiki and forum, the b
 | Model / serial | Lenovo (pick from the 15) — any i5 |
 | CPU | TBD |
 | RAM | 8–16 GB |
-| Storage | TBD |
+| Storage | 250 GB SSD (min 120 GB) |
 | Network | Onboard |
 | OS | TBD (XAMPP) |
 | VLAN | 30 Public |

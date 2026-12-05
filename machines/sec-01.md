@@ -15,7 +15,7 @@ The security overflow box: the security tools that can't run on the firewall. Va
 | Model / serial | Lenovo (pick from the 15) — any i5 |
 | CPU | TBD |
 | RAM | 8 GB |
-| Storage | SSD |
+| Storage | 120 GB SSD (min 64 GB) |
 | Network | Onboard |
 | OS | Ubuntu Server 24.04 |
 | VLAN | 20 Servers |

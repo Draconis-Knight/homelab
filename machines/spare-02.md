@@ -15,7 +15,7 @@ A free Lenovo for your next project, freed up by putting the security tools on t
 | Model / serial | Lenovo (pick from the 15) |
 | CPU | TBD |
 | RAM | n/a |
-| Storage | TBD |
+| Storage | None needed |
 | Network | TBD |
 | OS | — |
 | VLAN | — |

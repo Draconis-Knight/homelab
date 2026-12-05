@@ -15,7 +15,7 @@ A spare Lenovo. It can replace a failed node quickly, donate RAM or drives, or b
 | Model / serial | Lenovo (pick from the 15) — weakest |
 | CPU | TBD |
 | RAM | n/a |
-| Storage | TBD |
+| Storage | None needed |
 | Network | TBD |
 | OS | — |
 | VLAN | — |

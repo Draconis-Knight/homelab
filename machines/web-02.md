@@ -15,7 +15,7 @@ Runs your timecard and recipe websites on their own XAMPP install, home-only for
 | Model / serial | Lenovo (pick from the 15) — any i5 |
 | CPU | TBD |
 | RAM | 8–16 GB |
-| Storage | SSD |
+| Storage | 120 GB SSD (min 64 GB) |
 | Network | Onboard |
 | OS | TBD (XAMPP) |
 | VLAN | 20 Servers |

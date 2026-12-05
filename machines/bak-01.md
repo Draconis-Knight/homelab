@@ -15,7 +15,7 @@ The backup server. Every night each Linux box sends its changes here with BorgBa
 | Model / serial | Lenovo M710e SFF + big 3.5 in. drive |
 | CPU | TBD |
 | RAM | 8 GB |
-| Storage | Largest 3.5 in. drive |
+| Storage | 1–2 TB 3.5 in. HDD + small OS SSD (min 1 TB) |
 | Network | Onboard |
 | OS | Ubuntu Server 24.04 |
 | VLAN | 20 Servers |
