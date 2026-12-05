@@ -1,7 +1,7 @@
 # Playbook — nas-01 (TrueNAS on the PowerEdge 2900)
 
 **Machine:** [nas-01](../machines/nas-01.md) — Dell PowerEdge 2900, 8 hot-swap bays, PERC 5/i RAID card  
-**Job:** copy 2 of every backup (Proxmox Backup Server syncs here), plus shared files. Photos and Nextcloud data stay on the cluster until the 2900 has an HBA and bigger drives.  
+**Job:** copy 2 of every backup (bak-01 syncs its Borg backups here), plus shared files. Photos and Nextcloud files stay on cloud-01 until the 2900 has an HBA and bigger drives.  
 **Tracker:** Drives tab (bays + pool planner + datasets), Action Plan Phases 0, 2 and 6.
 
 Work down the stages in order. Each one ends with a **Done when** test; don't start the next stage until it passes. Log what you did in the [nas-01 journal](../machines/nas-01.md).
@@ -17,7 +17,7 @@ Work down the stages in order. Each one ends with a **Done when** test; don't st
 | 6 | Snapshots, scrubs, SMART, alerts | No | After stage 5 |
 | 7 | Connect it to the rest of the lab | No | Phases 2, 6 and 8 |
 
-> **Why the HBA comes first:** ZFS needs to see each drive directly. The PERC 5/i hides drives behind its own RAID layer. ZFS can't read their health (SMART), it caps each drive at 2 TB, and if the card dies the data can be hard to recover. Nothing needs nas-01 until Proxmox Backup Server exists (Phase 2), so there's time to buy the HBA first and build once, properly.
+> **Why the HBA comes first:** ZFS needs to see each drive directly. The PERC 5/i hides drives behind its own RAID layer. ZFS can't read their health (SMART), it caps each drive at 2 TB, and if the card dies the data can be hard to recover. Nothing needs nas-01 until bak-01 is running backups (Phase 2), so there's time to buy the HBA first and build once, properly.
 
 ---
 
@@ -98,7 +98,7 @@ The old install sat on a PERC virtual disk, so the HBA may not boot it. Start cl
 | --- | --- | --- |
 | Hostname | Network → Global Configuration | `nas-01` |
 | IP address | Network → Interfaces | Static, on today's LAN. It moves to VLAN 20 Servers in Phase 6. Write it in the Machines tab. |
-| DNS | Network → Global Configuration | Your router for now; AdGuard (pve-01/pve-02) after Phase 3 |
+| DNS | Network → Global Configuration | Your router for now; AdGuard (dns-01, mgmt-01) after Phase 3 |
 | Time zone | System → General Settings | Your local zone |
 | Updates | System → Update | Latest stable release |
 | SSH | System → Services | Off unless you need it; key login only if on |
@@ -134,21 +134,21 @@ One dataset per job, so each gets its own share, permissions and snapshot schedu
 
 | Dataset | Share | Who connects | Snapshots | Holds |
 | --- | --- | --- | --- | --- |
-| `tank/backups/pbs` | NFS | pbs-01 only | Daily, keep 14 | Copy 2 of the Proxmox backups (Phase 2) |
+| `tank/backups/borg` | NFS | bak-01 only | Daily, keep 14 | Copy 2 of the Borg backups (Phase 2) |
 | `tank/backups/pcs` | SMB | Your PCs | Daily, keep 14 | PC backups (Windows File History or Veeam Agent) |
 | `tank/files` | SMB | You | Hourly keep 24, daily keep 30 | Documents and personal files |
 | `tank/exports` | NFS + SMB | n8n, Cortana, you | Daily, keep 30 | Config exports: OPNsense, n8n workflows, switch, HA |
 | `tank/cortana` | NFS | cortana only | Daily, keep 14 | Cortana's notes and memory backups (models stay on her SSD) |
-| `scratch/isos` | NFS | pve-01…05 | None | Proxmox ISOs and container templates |
+| `scratch/isos` | SMB | You | None | Installer ISOs (Ubuntu, OPNsense, Kali) for setting up the Lenovos |
 | `scratch/temp` | SMB | You | None | Downloads, short-term junk |
 
-**Not on nas-01 (yet):** Immich photos and Nextcloud files stay on the cluster until the HBA and bigger drives are in. Jellyfin media stays on media-01.
+**Not on nas-01 (yet):** photos and Nextcloud files stay on cloud-01 until the HBA and bigger drives are in. Jellyfin media stays on media-01.
 
 **Access rules:**
 
 - **SMB:** make one user for yourself (Credentials → Users) with SMB access. Password in your password manager.
 - **NFS:** under each NFS share's **Networks / Hosts**, list only the machines in the "Who connects" column. Fill their IPs in once they exist.
-- Write each share's address in the Drives tab's Datasets table, for example `\\nas-01\files` or `nas-01:/mnt/tank/backups/pbs`.
+- Write each share's address in the Drives tab's Datasets table, for example `\\nas-01\files` or `nas-01:/mnt/tank/backups/borg`.
 
 **Done when:** you can open `\\nas-01\files` from your PC and copy a file in.
 
@@ -179,13 +179,12 @@ One dataset per job, so each gets its own share, permissions and snapshot schedu
 
 | When | Step |
 | --- | --- |
-| Phase 2 | On pbs-01, mount `nas-01:/mnt/tank/backups/pbs` as a second datastore. Add a nightly **sync job** from the main datastore to it. That's copy 2; the USB drive off-site is copy 3. |
-| Phase 2 | Add `scratch/isos` to the Proxmox cluster as ISO + template storage. |
-| Phase 3 | Add nas-01 to Uptime Kuma (ping + web UI) and Beszel. |
+| Phase 2 | On bak-01, mount `nas-01:/mnt/tank/backups/borg` and add a nightly job that copies the Borg repositories to it (`rsync -a --delete`, after the night's backups finish). That's copy 2; the USB drive off-site is copy 3. |
+| Phase 3 | Add nas-01 to Uptime Kuma (ping + web UI) and Beszel on mgmt-01. |
 | Phase 6 | Move nas-01 to VLAN 20 Servers. Update its IP here, in the Machines tab and in every NFS host list. |
 | Phase 8 | Cortana + n8n: create a **read-only** admin user and an API key for it. Store the key in n8n's credentials as `<TRUENAS_API_KEY>`. Build the daily "NAS health" workflow: pool status, SMART results, free space → Cortana. |
 
-**Done when:** pbs-01's nightly sync to nas-01 has run 7 nights in a row without errors.
+**Done when:** bak-01's nightly copy to nas-01 has run 7 nights in a row without errors, and `borg list` against the copy on nas-01 shows last night's backups.
 
 ---
 

@@ -1,12 +1,12 @@
 # lab-01 — Lenovo (pick from the 15)
 
-**Role:** Kali Linux VM + playbook test bed  
+**Role:** Test bed for playbooks + upgrades  
 **Status:** Incoming  
-**Build phase:** Phase 6
+**Build phase:** As needed
 
 ## What this machine does
 
-The lab box. It runs the Kali VM and is where you try things out, on its own isolated network so experiments can't break anything that matters.
+A test box for trying Ansible playbooks, upgrades and new apps before they go on the real servers, on its own isolated network so experiments can't break anything that matters.
 
 ## Hardware
 
@@ -17,7 +17,7 @@ The lab box. It runs the Kali VM and is where you try things out, on its own iso
 | RAM | 8–16 GB |
 | Storage | TBD |
 | Network | Onboard |
-| OS | Proxmox / Kali |
+| OS | Ubuntu Server 24.04 |
 | VLAN | 70 Lab |
 | IP address | TBD |
 
@@ -25,9 +25,7 @@ The lab box. It runs the Kali VM and is where you try things out, on its own iso
 
 ## What runs here
 
-| Service | Job | Runs as | Status | Notes |
-| --- | --- | --- | --- | --- |
-| Kali Linux | Security testing | VM, Lab VLAN only | To migrate |  |
+Nothing planned yet.
 
 ## Build log
 

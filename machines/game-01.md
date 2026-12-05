@@ -27,6 +27,7 @@ The game server. Today it also runs the website and Discord bot; once those move
 
 | Service | Job | Runs as | Status | Notes |
 | --- | --- | --- | --- | --- |
+| Veeam Agent (Windows) | Image backups of the Windows boxes | Native (Windows) | Planned | Free edition; saves to a share on bak-01. |
 | Game server(s) | Your game server | Bare metal | Running | Public VLAN, only game ports forwarded. |
 | Website (XAMPP) | Apache + MariaDB + PHP | — | Moving to web-01 | Lock down XAMPP defaults first. |
 | Discord bot (discord.py) | Your bot | — | Moving to web-01 | Start at boot, run without login, restart on failure. |

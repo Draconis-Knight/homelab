@@ -27,6 +27,7 @@ Runs your website and Discord bot. It's separate from the game server so a busy 
 
 | Service | Job | Runs as | Status | Notes |
 | --- | --- | --- | --- | --- |
+| Veeam Agent (Windows) | Image backups of the Windows boxes | Native (Windows) | Planned | Free edition; saves to a share on bak-01. |
 | Website (XAMPP) | Apache + MariaDB + PHP | Bare metal | To migrate | Lock down XAMPP defaults first. |
 | Discord bot (discord.py) | Your bot | Scheduled task | To migrate | Start at boot, run without login, restart on failure. |
 

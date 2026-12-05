@@ -1,12 +1,12 @@
-# pbs-01 — Lenovo M710e SFF + big 3.5 in. drive
+# bak-01 — Lenovo M710e SFF + big 3.5 in. drive
 
-**Role:** Proxmox Backup Server  
+**Role:** Backup server: BorgBackup for every Linux box + Windows image backups  
 **Status:** Incoming  
 **Build phase:** Phase 2
 
 ## What this machine does
 
-The backup server. Every night it copies every VM and container from the cluster, so a mistake or a dead drive can be undone. It's a separate box so a cluster problem can't take the backups with it.
+The backup server. Every night each Linux box sends its changes here with BorgBackup, and the Windows boxes send image backups, so a mistake or a dead drive can be undone. It then copies everything to nas-01.
 
 ## Hardware
 
@@ -14,18 +14,20 @@ The backup server. Every night it copies every VM and container from the cluster
 | --- | --- |
 | Model / serial | Lenovo M710e SFF + big 3.5 in. drive |
 | CPU | TBD |
-| RAM | 8–16 GB |
+| RAM | 8 GB |
 | Storage | Largest 3.5 in. drive |
 | Network | Onboard |
-| OS | Proxmox Backup Server |
+| OS | Ubuntu Server 24.04 |
 | VLAN | 20 Servers |
 | IP address | TBD |
+
+> Copies itself to nas-01 nightly (copy 2) + USB drive off-site (copy 3).
 
 ## What runs here
 
 | Service | Job | Runs as | Status | Notes |
 | --- | --- | --- | --- | --- |
-| Proxmox Backup Server | Nightly backups, synced to TrueNAS | Bare metal | Planned | Keep 7 daily, 4 weekly, 6 monthly. |
+| BorgBackup + borgmatic | Nightly backups of every Linux box, synced to TrueNAS | Native (apt) | Planned | Keep 7 daily, 4 weekly, 6 monthly. |
 
 ## Build log
 

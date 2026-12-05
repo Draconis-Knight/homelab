@@ -1,6 +1,6 @@
 # spare-01 — Lenovo (pick from the 15) — weakest
 
-**Role:** Parts donor / future dedicated box  
+**Role:** Spare: replaces a dead box fast, or donates parts  
 **Status:** Incoming  
 **Build phase:** —
 

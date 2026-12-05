@@ -17,7 +17,7 @@ A second test box, for trying Ansible playbooks and upgrades before running them
 | RAM | 8–16 GB |
 | Storage | TBD |
 | Network | Onboard |
-| OS | TBD |
+| OS | Ubuntu Server 24.04 |
 | VLAN | 70 Lab |
 | IP address | TBD |
 

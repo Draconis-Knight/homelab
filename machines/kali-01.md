@@ -1,12 +1,12 @@
 # kali-01 — HP Compaq 500 Pro SFF
 
-**Role:** Kali today → replaced by lab-01 VM  
+**Role:** Kali Linux — stays the Kali box, on the isolated Lab VLAN  
 **Status:** Running  
 **Build phase:** Phase 6
 
 ## What this machine does
 
-Today's Kali Linux box for security testing. A Kali VM on lab-01 replaces it once that's ready.
+The Kali Linux box for security testing, already set up. It stays on the isolated Lab VLAN so its tools can't touch anything important by accident.
 
 ## Hardware
 
@@ -27,7 +27,7 @@ Today's Kali Linux box for security testing. A Kali VM on lab-01 replaces it onc
 
 | Service | Job | Runs as | Status | Notes |
 | --- | --- | --- | --- | --- |
-| Kali Linux | Security testing | — | Moving to lab-01 |  |
+| Kali Linux | Security testing | Bare metal, Lab VLAN only | Running | Already set up; specs to record. |
 
 ## Build log
 

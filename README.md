@@ -2,7 +2,7 @@
 
 The build journal for my homelab: every machine, what I put on it, and what I learned along the way.
 
-- **Plan:** a 15-Lenovo rebuild with an OPNsense firewall, a 5-node Proxmox cluster, Proxmox Backup Server, and an AI box (Cortana) that helps run the lab.
+- **Plan:** 15 Lenovos, each with one job and its software installed directly (no Proxmox, no Docker): an OPNsense firewall, DNS, a web front door, a password vault, a management box, web, cloud, mail and backup servers — plus an AI box (Cortana) that helps run the lab.
 - **Tracker:** [`Homelab_Master_Tracker_v5.xlsx`](Homelab_Master_Tracker_v5.xlsx) — action plan, machines, services, drives, shopping, open questions.
 - **Services:** [`services.md`](services.md) — every app in plain English: what it does, why it's here, and where it runs.
 - **Network:** [`network.md`](network.md) — the switch port map (Netgear GS516TP) and setup steps.
@@ -17,19 +17,19 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 | --- | --- | --- | --- | --- |
 | [fw-01](machines/fw-01.md) | Lenovo M710e SFF + 2-port Intel NIC | Firewall — OPNsense alone on bare metal | Incoming | Edge |
 | [fw-02](machines/fw-02.md) | Lenovo M710e SFF (same build) | Cold-spare firewall with fw-01's config | Incoming | Edge |
-| [pve-01](machines/pve-01.md) | Lenovo (pick from the 15) — fastest i5/i7 | Proxmox node: security (AdGuard, Vaultwarden, Authelia, CrowdSec, Nginx PM) | Incoming | 20 Servers |
-| [pve-02](machines/pve-02.md) | Lenovo (pick from the 15) — fastest i5/i7 | Proxmox node: AdGuard #2, Forgejo, Ghost, wiki, forum | Incoming | 20 Servers |
-| [pve-03](machines/pve-03.md) | Lenovo (pick from the 15) — fastest i5/i7 | Proxmox node: Immich, Nextcloud | Incoming | 20 Servers |
-| [pve-04](machines/pve-04.md) | Lenovo (pick from the 15) — fastest i5/i7 | Proxmox node: mailcow | Incoming | 20 Servers |
-| [pve-05](machines/pve-05.md) | Lenovo (pick from the 15) — fastest i5/i7 | Proxmox node: n8n, Ansible+Semaphore, RustDesk, Uptime Kuma, Beszel, Homepage | Incoming | 20 Servers |
-| [pbs-01](machines/pbs-01.md) | Lenovo M710e SFF + big 3.5 in. drive | Proxmox Backup Server | Incoming | 20 Servers |
+| [dns-01](machines/dns-01.md) | Lenovo (pick from the 15) — any (a Tiny is fine) | DNS: AdGuard Home #1 — ad + tracker blocking for every VLAN | Incoming | 20 Servers |
+| [proxy-01](machines/proxy-01.md) | Lenovo (pick from the 15) — any i5 | Front door for web apps: Caddy (HTTPS) + Authelia (2FA login) + CrowdSec | Incoming | 30 Public |
+| [vault-01](machines/vault-01.md) | Lenovo (pick from the 15) | Vaultwarden password manager — nothing else on it | Incoming | 20 Servers |
+| [mgmt-01](machines/mgmt-01.md) | Lenovo (pick from the 15) — fast i5/i7 | Management: Ansible + Semaphore, Uptime Kuma, Beszel, Homepage, RustDesk server, Forgejo, AdGuard #2 | Incoming | 10 Management |
 | [web-01](machines/web-01.md) | Lenovo (pick from the 15) — any i5 | Website (XAMPP) + Discord bot (scheduled task) | Incoming | 30 Public |
+| [web-02](machines/web-02.md) | Lenovo (pick from the 15) — any i5 | Ghost blog + wiki + forum | Incoming | 30 Public |
+| [cloud-01](machines/cloud-01.md) | Lenovo (pick from the 15) — fastest i5/i7 + biggest SSD | Nextcloud + Memories: files, calendar, contacts and phone photo backup | Incoming | 20 Servers |
+| [mail-01](machines/mail-01.md) | Lenovo (pick from the 15) — fast i5/i7 | Email: iRedMail (mail server, webmail, spam + virus filter) | Incoming | 30 Public |
+| [bak-01](machines/bak-01.md) | Lenovo M710e SFF + big 3.5 in. drive | Backup server: BorgBackup for every Linux box + Windows image backups | Incoming | 20 Servers |
 | [ha-01](machines/ha-01.md) | Lenovo M700 Tiny | Home Assistant OS, bare metal | Incoming | 50 IoT |
-| [lab-01](machines/lab-01.md) | Lenovo (pick from the 15) | Kali Linux VM + playbook test bed | Incoming | 70 Lab |
+| [lab-01](machines/lab-01.md) | Lenovo (pick from the 15) | Test bed for playbooks + upgrades | Incoming | 70 Lab |
 | [lab-02](machines/lab-02.md) | Lenovo (pick from the 15) | Test bed for playbooks + upgrades | Incoming | 70 Lab |
-| [spare-01](machines/spare-01.md) | Lenovo (pick from the 15) — weakest | Parts donor / future dedicated box | Incoming | — |
-| [spare-02](machines/spare-02.md) | Lenovo (pick from the 15) — weakest | Parts donor / future dedicated box | Incoming | — |
-| [spare-03](machines/spare-03.md) | Lenovo (pick from the 15) — weakest | Parts donor / future dedicated box | Incoming | — |
+| [spare-01](machines/spare-01.md) | Lenovo (pick from the 15) — weakest | Spare: replaces a dead box fast, or donates parts | Incoming | — |
 
 ### Existing servers
 
@@ -38,6 +38,8 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 | [game-01](machines/game-01.md) | Intel SR2612URR #1 | Game server — stays where it is | Running | 30 Public |
 | [media-01](machines/media-01.md) | Intel SR2612URR #2 | Jellyfin — stays where it is | Running | 20 Servers |
 | [nas-01](machines/nas-01.md) | Dell PowerEdge 2900 | TrueNAS — 2nd copy of backups, later shared storage | Installed - needs config | 20 Servers |
+| [n8n-01](machines/n8n-01.md) | Lenovo ThinkCentre M720s | n8n — automation; its permanent home | Running | 10 Management |
+| [kali-01](machines/kali-01.md) | HP Compaq 500 Pro SFF | Kali Linux — stays the Kali box, on the isolated Lab VLAN | Running | 70 Lab |
 
 ### AI box
 
@@ -49,9 +51,7 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 
 | Host | Machine | Role | Status | VLAN |
 | --- | --- | --- | --- | --- |
-| [n8n-01](machines/n8n-01.md) | Lenovo ThinkCentre M720s | n8n until its new container is proven → lab pool | Running | — |
-| [mon-01](machines/mon-01.md) | Gateway DX4831 | Uptime Kuma until it moves to pve-05 → lab pool | Running | — |
-| [kali-01](machines/kali-01.md) | HP Compaq 500 Pro SFF | Kali today → replaced by lab-01 VM | Running | 70 Lab |
+| [mon-01](machines/mon-01.md) | Gateway DX4831 | Uptime Kuma until it moves to mgmt-01 → lab pool | Running | — |
 | [old-athlon](machines/old-athlon.md) | MSI desktop — Athlon X4 | Lab pool | Available | — |
 | [old-elitebook](machines/old-elitebook.md) | HP EliteBook 2760p | Lab pool | Available | — |
 | [machine-22](machines/machine-22.md) | Machine 22 | To be decided once ready | Building | — |
@@ -62,9 +62,9 @@ Which device plugs into which switch port, and how to set up the switch: [networ
 
 | VLAN | Name | What lives there |
 | --- | --- | --- |
-| 10 | Management | Admin access, AI box |
-| 20 | Servers | Proxmox cluster, backups, TrueNAS, Jellyfin |
-| 30 | Public | Website, blog, forum, mail, game server |
+| 10 | Management | Admin access, mgmt-01, AI box (cortana), n8n-01 |
+| 20 | Servers | DNS, password vault, cloud, backups, TrueNAS, Jellyfin |
+| 30 | Public | Web front door (proxy-01), website, blog, wiki, forum, mail, game server |
 | 40 | Home | Personal PCs and phones |
 | 50 | IoT | Smart-home devices, Home Assistant |
 | 60 | Guest | Guest Wi-Fi |
@@ -76,7 +76,7 @@ Each phase ends with a "done when" test; the next phase starts only once it pass
 
 0. Inventory and prep
 1. Network and firewall
-2. Proxmox cluster and backups
+2. Servers and backups
 3. Core services
 4. Security
 5. Code, website, bot, blog, wiki, forum, n8n
@@ -84,6 +84,7 @@ Each phase ends with a "done when" test; the next phase starts only once it pass
 7. Email
 8. AI box (Cortana) — hardware can start now
 9. Ongoing upkeep
+10. Leftovers: any app with no native install waits here until everything else is done
 
 ## Adding a journal entry
 
@@ -103,7 +104,7 @@ Then update the machine's Status in the tracker if it changed.
 
 ## Recording a machine's specs
 
-[`scripts/get-specs.sh`](scripts/get-specs.sh) prints a box's hardware in the same order as the tracker's System Specs tab: make, model, serial, BIOS, CPU, VT-x/VT-d, RAM slots, drives, GPU, network ports with Wake-on-LAN, and free PCIe slots. Boot the box into any Linux (installed, Proxmox, or a live USB) and run:
+[`scripts/get-specs.sh`](scripts/get-specs.sh) prints a box's hardware in the same order as the tracker's System Specs tab: make, model, serial, BIOS, CPU, VT-x/VT-d, RAM slots, drives, GPU, network ports with Wake-on-LAN, and free PCIe slots. Boot the box into any Linux (installed or a live USB) and run:
 
 ```bash
 wget https://raw.githubusercontent.com/Draconis-Knight/homelab/main/scripts/get-specs.sh
