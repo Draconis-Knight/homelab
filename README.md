@@ -96,6 +96,17 @@ Add an entry to the bottom of the machine's page whenever you change something o
 
 Then update the machine's Status in the tracker if it changed.
 
+## Recording a machine's specs
+
+[`scripts/get-specs.sh`](scripts/get-specs.sh) prints a box's hardware in the same order as the tracker's System Specs tab: make, model, serial, BIOS, CPU, VT-x/VT-d, RAM slots, drives, GPU, network ports with Wake-on-LAN, and free PCIe slots. Boot the box into any Linux (installed, Proxmox, or a live USB) and run:
+
+```bash
+wget https://raw.githubusercontent.com/Draconis-Knight/homelab/main/scripts/get-specs.sh
+sudo bash get-specs.sh
+```
+
+Copy the results into the System Specs tab. A few things can only be checked in the BIOS (F1 on Lenovos): whether the BIOS is up to date, Wake-on-LAN, and power-on after power loss. The output includes the serial number, so leave it out if you post it anywhere public.
+
 ## Keep secrets out
 
 This repo is public. Every password, token, API key and private key in it is a placeholder; the real values live in a password manager (Vaultwarden once Phase 4 is done), never in Git. If you're following along, swap each placeholder for your own value.
