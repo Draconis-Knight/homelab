@@ -98,4 +98,36 @@ Then update the machine's Status in the tracker if it changed.
 
 ## Keep secrets out
 
-Never commit passwords, API keys, bot tokens, WireGuard or SSH private keys, or recovery codes. Write "stored in Vaultwarden" instead. If this repo is public, also leave out your public IP address and domain account details.
+This repo is public. Every password, token, API key and private key in it is a placeholder; the real values live in a password manager (Vaultwarden once Phase 4 is done), never in Git. If you're following along, swap each placeholder for your own value.
+
+### Placeholder format
+
+Placeholders are in capitals inside angle brackets, so they're easy to spot and search for:
+
+```
+DISCORD_TOKEN=<YOUR_DISCORD_BOT_TOKEN>
+DB_PASSWORD=<YOUR_DB_PASSWORD>
+WIREGUARD_PRIVATE_KEY=<GENERATE_WITH: wg genkey>
+PUBLIC_IP=<YOUR_PUBLIC_IP>
+```
+
+### Config files
+
+| File | In Git? | Holds |
+| --- | --- | --- |
+| `.env.example`, `config.example.yml` | Yes | Placeholders: shows where each value goes |
+| `.env`, `config.yml` | No (`.gitignore`) | The real values, kept only on the machine |
+
+Copy the example file, rename it, and fill in your values. `.gitignore` already blocks `.env`, `*.key`, `*.pem` and `secrets/`.
+
+### Never commit
+
+- Passwords, API keys, bot tokens, recovery codes
+- WireGuard or SSH private keys, TLS private keys
+- Your public IP address or registrar / ISP account details
+
+Private LAN addresses (`192.168.x.x`, `10.x.x.x`) are fine; they can't be reached from the internet.
+
+### If a secret gets committed by mistake
+
+Deleting it in a later commit doesn't remove it: it stays in the repo's history. Treat it as leaked: change it at the source right away (for example, reset the bot token in the Discord developer portal), then remove it from the file.
