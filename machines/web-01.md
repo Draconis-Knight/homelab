@@ -4,6 +4,8 @@
 **Status:** Incoming  
 **Build phase:** Phase 5
 
+**Playbook:** [web-01-public-sites](../playbooks/web-01-public-sites.md)
+
 ## What this machine does
 
 Runs your public sites: the Dracon-Gaming website with its wiki and forum, the book site and the DJ site (each on its own address), plus the Discord bot. Cloudflare Tunnel publishes them without opening ports, and it sits on the Public VLAN so a hacked site can't reach the rest of the lab.

@@ -4,6 +4,8 @@
 **Status:** Incoming  
 **Build phase:** Phase 6
 
+**Playbook:** [kiwix-01-kiwix](../playbooks/kiwix-01-kiwix.md)
+
 ## What this machine does
 
 Your offline library. Kiwix serves Wikipedia, dictionaries, free books and how-to sites from downloaded files, so anyone at home can read them in a browser even when the internet is down. Cortana can look things up here too.

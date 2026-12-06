@@ -4,6 +4,8 @@
 **Status:** Incoming  
 **Build phase:** As needed
 
+**Playbook:** [ubuntu-base](../playbooks/ubuntu-base.md)
+
 ## What this machine does
 
 A test box for trying Ansible playbooks, upgrades and new apps before they go on the real servers, on its own isolated network so experiments can't break anything that matters.

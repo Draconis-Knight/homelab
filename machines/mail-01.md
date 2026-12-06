@@ -4,6 +4,8 @@
 **Status:** Incoming  
 **Build phase:** Phase 7
 
+**Playbook:** [mail-01-iredmail](../playbooks/mail-01-iredmail.md)
+
 ## What this machine does
 
 Runs your email (iRedMail): mailboxes, webmail and the spam filter, with the whole box to itself because mail needs the RAM and has to stay up.

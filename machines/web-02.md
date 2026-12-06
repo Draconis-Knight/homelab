@@ -4,6 +4,8 @@
 **Status:** Incoming  
 **Build phase:** Phase 5
 
+**Playbook:** [web-02-home-sites](../playbooks/web-02-home-sites.md)
+
 ## What this machine does
 
 Runs your timecard and recipe websites on their own XAMPP install, home-only for now on the Servers VLAN. If friends need access later, Cloudflare Access can let in just the people you invite.

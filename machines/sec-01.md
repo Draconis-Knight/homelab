@@ -4,6 +4,8 @@
 **Status:** Incoming  
 **Build phase:** Phase 3
 
+**Playbook:** [sec-01-security](../playbooks/sec-01-security.md)
+
 ## What this machine does
 
 The security overflow box: the security tools that can't run on the firewall. Vaultwarden (your password manager, reachable only over the VPN), and Authelia (the 2FA login in front of admin pages).

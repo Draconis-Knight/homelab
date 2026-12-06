@@ -4,6 +4,8 @@
 **Status:** Incoming  
 **Build phase:** Phase 3
 
+**Playbook:** [mon-01-monitoring](../playbooks/mon-01-monitoring.md)
+
 ## What this machine does
 
 The monitoring box: Uptime Kuma alerts you when something goes down, Prometheus and Grafana graph every machine over time, Beszel shows live resource use, and Homepage is the start page with every service on it.

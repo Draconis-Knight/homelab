@@ -4,6 +4,8 @@
 **Status:** Incoming  
 **Build phase:** Phase 2
 
+**Playbook:** [bak-01-borg](../playbooks/bak-01-borg.md)
+
 ## What this machine does
 
 The backup server. Every night each Linux box sends its changes here with BorgBackup, and the Windows boxes send image backups, so a mistake or a dead drive can be undone. It then copies everything to nas-01.

@@ -4,6 +4,8 @@
 **Status:** Incoming  
 **Build phase:** Phase 6
 
+**Playbook:** [cloud-01-personal-cloud](../playbooks/cloud-01-personal-cloud.md)
+
 ## What this machine does
 
 Your personal cloud, like Google Drive or OneDrive: Nextcloud for files, calendar, contacts and photo upload, Syncthing for folder sync between PCs, and Gitea for code. The apps run here; the files live on TrueNAS.
