@@ -97,7 +97,7 @@ A start page with a tile and live status for every service, so you don't need 30
 
 Your own relay for RustDesk remote desktop, so you can control your PCs from anywhere without the connection going through someone else's servers.
 
-**Runs on:** [sec-01](machines/sec-01.md) (today: Existing box) · **Status:** To migrate · **Phase:** 3
+**Runs on:** [rd-01](machines/rd-01.md) (today: Existing box) · **Status:** To migrate · **Phase:** 3
 
 ## Websites
 
@@ -174,6 +174,12 @@ Your own GitHub. It keeps the website, bot, timecard, recipe and Ansible code wi
 Google Photos on your own hardware: automatic phone backup, a fast timeline, face and object search. It only officially installs with Docker, so it waits in Leftovers; Nextcloud covers photos until then.
 
 **Runs on:** [cloud-01](machines/cloud-01.md) · **Status:** On hold · **Phase:** 10
+
+### Kiwix (kiwix-serve)
+
+An offline copy of Wikipedia and other reference sites (Wiktionary, Project Gutenberg books, iFixit repair guides, Stack Exchange). It reads compressed .zim files and serves them as a normal website on your home network.
+
+**Runs on:** [kiwix-01](machines/kiwix-01.md) · **Status:** Planned · **Phase:** 6
 
 ## Media, home and games
 

@@ -15,7 +15,7 @@ Your personal cloud, like Google Drive or OneDrive: Nextcloud for files, calenda
 | Model / serial | Lenovo (pick from the 15) — fastest i5/i7 + biggest SSD |
 | CPU | TBD |
 | RAM | 16 GB |
-| Storage | 500 GB SSD for now (min 250 GB once files move to TrueNAS) |
+| Storage | Large: 500 GB SSD for now (250 GB once files move to TrueNAS) |
 | Network | Onboard |
 | OS | Ubuntu Server 24.04 |
 | VLAN | 20 Servers |

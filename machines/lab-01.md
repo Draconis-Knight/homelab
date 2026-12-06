@@ -15,7 +15,7 @@ A test box for trying Ansible playbooks, upgrades and new apps before they go on
 | Model / serial | Lenovo (pick from the 15) |
 | CPU | TBD |
 | RAM | 8–16 GB |
-| Storage | 120 GB SSD (min 64 GB) |
+| Storage | Small: 64–128 GB SSD (config only) |
 | Network | Onboard |
 | OS | Ubuntu Server 24.04 |
 | VLAN | 70 Lab |

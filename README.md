@@ -17,7 +17,7 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 | --- | --- | --- | --- | --- |
 | [fw-01](machines/fw-01.md) | Lenovo M710e SFF + 2-port Intel NIC | Firewall + security: OPNsense with AdGuard, Caddy (reverse proxy), CrowdSec and WireGuard plugins | Incoming | Edge |
 | [fw-02](machines/fw-02.md) | Lenovo M710e SFF (same build) | Cold-spare firewall with fw-01's config + plugins | Incoming | Edge |
-| [sec-01](machines/sec-01.md) | Lenovo (pick from the 15) — any i5 | Security overflow: what can't run on the firewall — Vaultwarden, Authelia, RustDesk server | Incoming | 20 Servers |
+| [sec-01](machines/sec-01.md) | Lenovo (pick from the 15) — any i5 | Security overflow: what can't run on the firewall — Vaultwarden, Authelia | Incoming | 20 Servers |
 | [mon-01](machines/mon-01.md) | Lenovo (pick from the 15) — any i5 | Monitoring: Uptime Kuma, Prometheus + Grafana, Beszel, Homepage | Incoming | 10 Management |
 | [web-01](machines/web-01.md) | Lenovo (pick from the 15) — any i5 | Public sites: Dracon-Gaming website (forum, wiki), book site, DJ site (XAMPP) + Discord bot, via Cloudflare | Incoming | 30 Public |
 | [web-02](machines/web-02.md) | Lenovo (pick from the 15) — any i5 | Timecard + recipe sites (XAMPP) — home-only for now | Incoming | 20 Servers |
@@ -28,8 +28,8 @@ The build journal for my homelab: every machine, what I put on it, and what I le
 | [lab-01](machines/lab-01.md) | Lenovo (pick from the 15) | Test bed for playbooks + upgrades | Incoming | 70 Lab |
 | [lab-02](machines/lab-02.md) | Lenovo (pick from the 15) | Test bed for playbooks + upgrades | Incoming | 70 Lab |
 | [spare-01](machines/spare-01.md) | Lenovo (pick from the 15) — weakest | Spare: replaces a dead box fast, or donates parts | Incoming | — |
-| [spare-02](machines/spare-02.md) | Lenovo (pick from the 15) | Free: your next project | Incoming | — |
-| [spare-03](machines/spare-03.md) | Lenovo (pick from the 15) | Free: your next project | Incoming | — |
+| [kiwix-01](machines/kiwix-01.md) | Lenovo (pick from the 15) — any i5 (needs a drive bay) | Offline library: Kiwix (kiwix-serve) — Wikipedia and more, without the internet | Incoming | 40 Home |
+| [rd-01](machines/rd-01.md) | Lenovo (pick from the 15) — any i5 | RustDesk server (hbbs + hbbr): your own remote-desktop relay | Incoming | 30 Public |
 
 ### Existing servers
 

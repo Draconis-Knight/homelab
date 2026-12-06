@@ -15,7 +15,7 @@ The monitoring box: Uptime Kuma alerts you when something goes down, Prometheus 
 | Model / serial | Lenovo (pick from the 15) — any i5 |
 | CPU | TBD |
 | RAM | 8–16 GB |
-| Storage | 250 GB SSD (min 120 GB) |
+| Storage | Large: 250 GB SSD (metrics history) |
 | Network | Onboard |
 | OS | Ubuntu Server 24.04 |
 | VLAN | 10 Management |

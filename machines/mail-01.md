@@ -15,7 +15,7 @@ Runs your email (iRedMail): mailboxes, webmail and the spam filter, with the who
 | Model / serial | Lenovo (pick from the 15) — fast i5/i7 |
 | CPU | TBD |
 | RAM | 8–16 GB |
-| Storage | 250 GB SSD (min 120 GB) |
+| Storage | Large: 250 GB SSD (mailboxes) |
 | Network | Onboard |
 | OS | Ubuntu Server 24.04 |
 | VLAN | 30 Public |
