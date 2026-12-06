@@ -13,8 +13,8 @@ The game server. Today it also runs the website and Discord bot; once those move
 | Item | Value |
 | --- | --- |
 | Model / serial | Intel SR2612URR #1 |
-| CPU | 2× Xeon (TBD) |
-| RAM | 16–32 GB (confirm) |
+| CPU | 2× Xeon E5504 (4 cores / 4 threads each, 2.0 GHz) |
+| RAM | 96 GB installed, 80 GB usable (check the DIMMs) |
 | Storage | TBD |
 | Network | TBD |
 | OS | Windows Server 2019 DC |
@@ -41,3 +41,10 @@ Newest entries at the bottom. Copy the entry template from the README.
 ### Before 2026-11-29
 
 - Running Windows Server 2019 Datacenter: game servers, website and the discord.py bot.
+
+### 2026-12-06 — Specs from Windows
+
+- Windows Settings → About: 2× Intel Xeon E5504 @ 2.00 GHz, 96 GB RAM installed but only 80 GB usable, 64-bit.
+- Windows name `WIN-O3MJK60GC19`, being renamed to `Game-Server` (takes effect after a restart).
+- Windows shows "Activate Windows": not activated yet.
+- To do: find out why 16 GB isn't usable (a DIMM not detected, or memory mirroring/sparing on in the BIOS), and record its drives and network ports.
