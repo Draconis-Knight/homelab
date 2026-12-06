@@ -14,9 +14,9 @@ The game server. Today it also runs the website and Discord bot; once those move
 | --- | --- |
 | Model / serial | Intel SR2612URR #1 |
 | CPU | 2× Xeon E5504 (4 cores / 4 threads each, 2.0 GHz) |
-| RAM | 96 GB installed, 80 GB usable (check the DIMMs) |
-| Storage | TBD |
-| Network | TBD |
+| RAM | 96 GB (12× 8 GB DDR3 at 800 MHz), 80 GB usable |
+| Storage | 240 GB Kingston SSD (C:, 25 GB free) + 1 TB HDD (D:, 735 GB free) |
+| Network | 4× 1 GbE (2× Intel 82575EB onboard + Intel PRO/1000 PT dual-port), all unplugged; TP-Link USB Wi-Fi in use |
 | OS | Windows Server 2019 DC |
 | VLAN | 30 Public |
 | IP address | TBD |
@@ -48,3 +48,10 @@ Newest entries at the bottom. Copy the entry template from the README.
 - Windows name `WIN-O3MJK60GC19`, being renamed to `Game-Server` (takes effect after a restart).
 - Windows shows "Activate Windows": not activated yet.
 - To do: find out why 16 GB isn't usable (a DIMM not detected, or memory mirroring/sparing on in the BIOS), and record its drives and network ports.
+- RAM check: Windows sees all 12 sticks (DIMM_A1–F2), 8 GB each, at 800 MHz (the most the E5504 supports). No stick is missing, so the 16 GB is being held back by a setting.
+
+### 2026-12-06 — Drives and network (from Claude Code on game-01)
+
+- Drives: C: 240 GB Kingston SSD, only 24.7 GB (11%) free. D: 1 TB HDD, 735 GB free. (E: is a USB stick for moving files, not part of the server.)
+- Network: four Intel 1 GbE ports (two onboard 82575EB, two on a PRO/1000 PT dual-port card), all unplugged. It's online through a TP-Link USB Wi-Fi adapter at 325 Mbps.
+- C: holds only Windows and programs; all data is on D:. To do: find what fills C: (page file, Windows update leftovers, programs), and in Phase 6 plug an onboard Intel port into the Linksys (Public VLAN) and turn Wi-Fi off.
