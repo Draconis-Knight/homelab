@@ -55,3 +55,9 @@ Newest entries at the bottom. Copy the entry template from the README.
 - Drives: C: 240 GB Kingston SSD, only 24.7 GB (11%) free. D: 1 TB HDD, 735 GB free. (E: is a USB stick for moving files, not part of the server.)
 - Network: four Intel 1 GbE ports (two onboard 82575EB, two on a PRO/1000 PT dual-port card), all unplugged. It's online through a TP-Link USB Wi-Fi adapter at 325 Mbps.
 - C: holds only Windows and programs; all data is on D:. To do: find what fills C: (page file, Windows update leftovers, programs), and in Phase 6 plug an onboard Intel port into the Linksys (Public VLAN) and turn Wi-Fi off.
+
+### 2026-12-06 — SSH from the laptop, PATH fixed
+
+- Installed Windows' OpenSSH Server: starts at boot, opens in PowerShell, key login set up (the laptop's public key in `C:\ProgramData\ssh\administrators_authorized_keys`). The firewall rule only lets the laptop in. Password logins are still allowed by sshd (Windows default).
+- Fixed the system PATH: it had lost the Windows folders (System32 etc.) and had a stray `%PATH%` entry plus duplicates. Now: Windows folders, Python 3.12, Node.js, `D:\ffmpeg\bin`. The old value is saved in `D:\path-backup-2026-12-06.txt`.
+- If the laptop's address changes, SSH stops working: give the laptop a DHCP reservation on the router.
